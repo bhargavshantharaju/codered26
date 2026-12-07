@@ -1,0 +1,81 @@
+# EDGEGUARD — .gitignore
+
+# --- Project-local virtual environment (never commit) ---
+.venv/
+venv/
+env/
+.env
+.venv*
+
+# --- Python ---
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+parts/
+sdist/
+var/
+wheels/
+share/python-wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+
+# --- uv ---
+.uv-cache/
+
+# --- Blender ---
+*.blend1
+*.blend2
+*.blend3
+*.blend_save
+*.blend_auto
+.blend*/
+thumbnail_cache/
+cache/
+*.zip
+
+# --- OS / editor ---
+Thumbs.db
+.DS_Store
+Desktop.ini
+*.lnk
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# --- MuJoCo / simulation caches ---
+*.mjb
+*.mjb.lock
+simulation/scenes/*.bin
+
+# --- Secrets / config ---
+*.key
+*.pem
+secrets/
+config.local.yaml
+
+# --- Dataset / model checkpoints (large binary artifacts) ---
+datasets/processed/*.bin
+datasets/processed/*.npy
+world_model/training/*.pt
+world_model/training/*.pth
+world_model/training/checkpoints/
+robots/**/*.onnx
+robots/**/*.pb
+
+# --- Logs ---
+*.log
+logs/
+
+# --- End ---
