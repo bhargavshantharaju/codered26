@@ -35,6 +35,24 @@ integration.
 5. `safety/` validates the chosen action; triggers recovery if unsafe.
 6. `simulation/` (MuJoCo) and/or `blender/` visualize and/or execute.
 
+## What is built
+
+- `robots/so101/` — SO-101 follower-arm robot model, vendored unchanged from
+  TheRobotStudio/SO-ARM100 @ 141aea7 (Apache-2.0) in `upstream/`, plus EDGEGUARD
+  scene (`scene.xml`), RobotSpec (`robot_spec.py`), calibrated gripper mapping
+  (`gripper_mapping.py`), and robot control interface with IK (`robot_control.py`).
+- `tests/m0/test_so101_m0.py` — 20 automated M0 tests (all passing).
+- `evaluation/reports/m0_validation_report.md` — M0 validation report with measured
+  results, including the 0/5 grasp-and-lift success rate (measured failure).
+- `tools/scripts/` — validate_so101.py, view_scene.py, run_physics_tests.py,
+  run_grasp_experiment.py, generate_m0_report.py.
+
+## What is NOT yet built
+
+No world model, planner, safety governor, backend orchestration loop, perception,
+state estimation, datasets, or Blender scene exists yet. Blender MCP integration
+is deferred to the next phase.
+
 ## Integration notes
 
 - Python backend orchestrates all modules; no ROS assumption (Windows-first).
@@ -43,8 +61,3 @@ integration.
   the backend venv (Python 3.14). Cross-tool data exchange via files/sockets,
   not shared interpreter.
 - Blender MCP integration is explicitly deferred (not installed in this phase).
-
-## What is NOT yet built
-
-No simulation scenes, robot models, world model, planner, safety governor, or
-Blender scene exists yet. This document describes the intended structure only.

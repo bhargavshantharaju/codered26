@@ -1,0 +1,199 @@
+<meta name="claude:viewport-fit-sides" content="cover">
+<title>Blender MCP End-to-End Verification Report</title>
+<style>
+:root {
+  --bg: #0b0e14;
+  --fg: #e6e9f0;
+  --muted: #9aa3b2;
+  --accent: #7c9cff;
+  --border: #252c3b;
+  --surface: #121826;
+  --ok: #52d68a;
+  --bad: #ff6b6b;
+  --warn: #ffcf6b;
+  --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+}
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme="dark"]) {
+    --bg: #f4f5f7;
+    --fg: #1c2027;
+    --muted: #5b6370;
+    --accent: #3a5cf6;
+    --border: #d0d5dd;
+    --surface: #ffffff;
+    --ok: #1b9e57;
+    --bad: #d43d3d;
+    --warn: #b87a00;
+    color-scheme: light;
+  }
+}
+:root[data-theme="light"] {
+  --bg: #f4f5f7;
+  --fg: #1c2027;
+  --muted: #5b6370;
+  --accent: #3a5cf6;
+  --border: #d0d5dd;
+  --surface: #ffffff;
+  --ok: #1b9e57;
+  --bad: #d43d3d;
+  --warn: #b87a00;
+  color-scheme: light;
+}
+body {
+  background: var(--bg);
+  color: var(--fg);
+  font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+  font-size: 1rem;
+  line-height: 1.6;
+  margin: 0;
+  padding-block: 2rem;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+h1, h2, h3, h4 { font-family: "Space Grotesk", system-ui, -apple-system, Segoe UI, Roboto, sans-serif; line-height: 1.25; }
+h1 { font-size: 2rem; margin: 0 0 0.25rem; text-wrap: balance; }
+h2 { font-size: 1.35rem; margin-top: 2.5rem; margin-bottom: 0.75rem; text-wrap: balance; }
+h3 { font-size: 1.05rem; margin-top: 1.5rem; margin-bottom: 0.5rem; text-wrap: balance; }
+p { margin: 0 0 0.75rem; }
+a { color: var(--accent); text-decoration: underline; }
+a:hover { opacity: 0.85; }
+code { font-family: var(--mono); font-size: 0.9em; background: rgba(124, 156, 255, 0.10); color: var(--accent); padding: 0.1em 0.35em; border-radius: 3px; }
+pre { font-family: var(--mono); font-size: 0.85em; background: var(--surface); border: 1px solid var(--border); border-radius: 6px; padding: 0.75rem; overflow-x: auto; margin: 0 0 1rem; }
+pre code { background: transparent; color: var(--fg); padding: 0; font-size: inherit; }
+table { width: 100%; border-collapse: collapse; margin: 0.75rem 0 1.5rem; }
+th, td { text-align: left; padding: 0.5rem 0.75rem; border-bottom: 1px solid var(--border); vertical-align: top; }
+th { font-family: "Space Grotesk", sans-serif; font-size: 0.85rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; }
+.tag { display: inline-block; font-size: 0.75rem; font-weight: 700; padding: 0.12em 0.5em; border-radius: 999px; margin-right: 0.4em; }
+.tag-ok { background: rgba(82, 214, 138, 0.15); color: var(--ok); border: 1px solid rgba(82, 214, 138, 0.35); }
+.tag-bad { background: rgba(255, 107, 107, 0.15); color: var(--bad); border: 1px solid rgba(255, 107, 107, 0.35); }
+.tag-warn { background: rgba(255, 207, 107, 0.15); color: var(--warn); border: 1px solid rgba(255, 207, 107, 0.35); }
+.hero { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 1.5rem 1.5rem; margin-bottom: 1.5rem; }
+.hero .kicker { font-size: 0.8rem; font-weight: 700; letter-spacing: 0.1em; color: var(--accent); text-transform: uppercase; margin-bottom: 0.4rem; }
+.hero p { color: var(--muted); margin: 0; }
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1rem; margin: 1.5rem 0; }
+.stat { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 1rem; }
+.stat .big { font-family: "Space Grotesk", sans-serif; font-size: 1.4rem; font-weight: 700; }
+.stat .label { font-size: 0.8rem; color: var(--muted); margin-top: 0.25rem; }
+.callout { border-left: 3px solid var(--accent); background: rgba(124, 156, 255, 0.08); padding: 0.75rem 1rem; border-radius: 0 6px 6px 0; margin: 1rem 0; }
+.callout.warn { border-left-color: var(--warn); background: rgba(255, 207, 107, 0.08); }
+.callout.bad { border-left-color: var(--bad); background: rgba(255, 107, 107, 0.08); }
+.section { margin-bottom: 2rem; }
+ul { margin: 0.25rem 0 1rem 1.25rem; padding: 0; }
+li { margin-bottom: 0.35rem; }
+img { max-width: 100%; border: 1px solid var(--border); border-radius: 6px; display: block; margin: 0.5rem 0; }
+.small { font-size: 0.85rem; color: var(--muted); }
+.mono { font-family: var(--mono); font-size: 0.85em; }
+.topology { font-family: var(--mono); font-size: 0.8rem; background: var(--surface); border: 1px solid var(--border); border-radius: 6px; padding: 0.75rem; line-height: 1.5; white-space: pre-wrap; }
+.vbox { border: 1px solid var(--border); border-radius: 8px; padding: 1rem; background: var(--surface); margin-top: 0.5rem; }
+.vbox.ok { border-left: 4px solid var(--ok); }
+.vbox.bad { border-left: 4px solid var(--bad); }
+.vbox .vname { font-family: "Space Grotesk", sans-serif; font-weight: 700; font-size: 0.9rem; margin-bottom: 0.4rem; }
+@media (max-width: 480px) { h1 { font-size: 1.5rem; } .grid { grid-template-columns: 1fr; } }
+</style>
+
+<div class="hero">
+  <div class="kicker">Blender MCP — End-to-End Verification</div>
+  <h1>Blender MCP End-to-End Verification Report</h1>
+  <p>EDGEGUARD robotics manipulation system · CodeRed 2026 · Windows 11 · Blender 5.2.2 · Blender Lab MCP add-on v1.30.0</p>
+</div>
+
+<div class="grid">
+  <div class="stat"><div class="big tag-ok">PASS</div><div class="label">MCP connectivity</div></div>
+  <div class="stat"><div class="big tag-ok">PASS</div><div class="label">Scene creation</div></div>
+  <div class="stat"><div class="big tag-ok">PASS</div><div class="label">Blend file saved</div></div>
+  <div class="stat"><div class="big tag-ok">PASS</div><div class="label">Render preview</div></div>
+</div>
+
+<div class="section">
+  <h2>Summary</h2>
+  <p>The Blender Lab MCP integration is fully installed and end-to-end verified on this Windows 11 workstation. The MCP server (stdio transport) talks to the Blender add-on TCP bridge on <code>localhost:9876</code>, and all four smoke-test operations — scene inspection, scene creation, blend-file save, and render preview — succeed through the MCP <code>execute_blender_code</code> tool.</p>
+  <p class="small">Date: 2026-12-07 · Environment verified per CLAUDE.md · No EDGEGUARD implementation code has been written yet.</p>
+</div>
+
+<div class="section">
+  <h2>Process Topology</h2>
+  <div class="topology">blender-mcp (stdio, C:\blender_mcp\mcp\.venv\Scripts\blender-mcp.exe)
+  │  JSON-RPC over stdio (null-byte-delimited)
+  ▼
+localhost:9876 TCP socket ──── Blender 5.2.2 (PID 32304, --background --online-mode)
+  │  addon bl_ext.user_default.blender_mcp_addon (mcp_to_blender_server.start)
+  └─ bpy executes code → dependency graph → scene / render</div>
+</div>
+
+<div class="section">
+  <h2>Test Results</h2>
+  <table>
+    <thead><tr><th>#</th><th>Operation</th><th>Result</th><th>Evidence</th></tr></thead>
+    <tbody>
+      <tr><td>1</td><td>MCP initialize + notifications/initialized</td><td><span class="tag tag-ok">PASS</span></td><td>Server info: blender-mcp v1.30.0, protocol 2024-11-05</td></tr>
+      <tr><td>2</td><td>Scene inspection (get_objects_summary)</td><td><span class="tag tag-ok">PASS</span></td><td>Default scene: Camera, Cube, Light · no destructive modification</td></tr>
+      <tr><td>3</td><td>Scene creation via execute_blender_code</td><td><span class="tag tag-ok">PASS</span></td><td>SmokeCube, SmokeGround, SmokeCamera, SmokeLight created in SmokeTestScene</td></tr>
+      <tr><td>4</td><td>Save blend file</td><td><span class="tag tag-ok">PASS</span></td><td>mcp_smoke_test.blend · 96,079 bytes</td></tr>
+      <tr><td>5</td><td>Render preview (BLENDER_EEVEE, 640×480)</td><td><span class="tag tag-ok">PASS</span></td><td>mcp_smoke_preview.png · 190,364 bytes</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<div class="section">
+  <h2>Smoke-Test Artifacts</h2>
+  <table>
+    <thead><tr><th>File</th><th>Size</th><th>Path</th></tr></thead>
+    <tbody>
+      <tr><td>mcp_smoke_test.blend</td><td class="mono">96,079 bytes</td><td class="mono">C:\Users\LENOVO\Desktop\Code_red\tests\blender_mcp_smoke\mcp_smoke_test.blend</td></tr>
+      <tr><td>mcp_smoke_preview.png</td><td class="mono">190,364 bytes</td><td class="mono">C:\Users\LENOVO\Desktop\Code_red\tests\blender_mcp_smoke\mcp_smoke_preview.png</td></tr>
+      <tr class="small"><td colspan="3">Also present: mcp_smoke_test.blend1 (95,918 bytes, Blender auto-save backup)</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<div class="section">
+  <h2>GUI Compatibility</h2>
+  <div class="callout"><strong>Headless (verified):</strong> Blender runs in <code>--background --online-mode</code> with the bridge script <code>blender_mcp_bridge.py</code> calling <code>mcp_to_blender_server.start()</code> plus <code>execute_blocking.run()</code>. All automated EDGEGUARD scene authoring works headless via MCP.</div>
+  <div class="callout warn"><strong>GUI mode:</strong> The add-on's <code>blmcp.server_start</code> operator is unavailable in background mode and reports <code>"Use `--command blender_mcp`"</code>. In a visible GUI session, auto-start fires a deferred timer (<code>use_autostart</code> preference) that starts the bridge and registers <code>execute_interactive.run</code> as a persistent Blender timer. GUI-driven workflows are supported, but timers only fire while Blender's event loop runs — long blocks or modal operators can stall MCP polling.</div>
+  <p>Consequence for EDGEGUARD: automated scene authoring and rendering should target the headless background path (the verified path). GUI sessions are compatible for interactive authoring but are not required and add timer-scheduling complexity.</p>
+</div>
+
+<div class="section">
+  <h2>Suitability for Automated EDGEGUARD Scene Authoring</h2>
+  <p class="tag tag-ok">SUITABLE — headless background path</p>
+  <ul>
+    <li>MCP <code>execute_blender_code</code> runs arbitrary <code>bpy</code> in the connected Blender instance — sufficient for procedural robot-cell scene construction (robots, worktables, parts, cameras, lights).</li>
+    <li>Blend files and render previews can be saved to arbitrary output directories through the MCP tool.</li>
+    <li>No EDGEGUARD project files, PowerShell profiles, global env vars, NVIDIA drivers, or CUDA Toolkit were modified. All connections are localhost-only.</li>
+  </ul>
+</div>
+
+<div class="section">
+  <h2>Limitations &amp; Notes</h2>
+  <ul>
+    <li>Blender 5.2 render engine enum is <code>BLENDER_EEVEE</code> (not <code>BLENDER_EEVEE_NEXT</code>).</li>
+    <li>The weak sandbox blocks <code>bpy.ops.wm.read_factory_settings</code>; scene reset must use object removal or <code>bpy.ops.wm.read_homefile(use_empty=True, use_factory_startup=True)</code>.</li>
+    <li>Render over the pipe can time out if the pipe closes before the render completes; use the direct subprocess entry point with a longer timeout for renders.</li>
+    <li>Blender bridge PID 32304 is currently running; restart commands below.</li>
+  </ul>
+</div>
+
+<div class="section">
+  <h2>Restart Commands</h2>
+  <pre><code class="mono"># Blender bridge (background):
+blender.exe --background --online-mode --python C:\Users\LENOVO\AppData\Local\Temp\blender_mcp_bridge.py
+
+# MCP server (from C:\blender_mcp\mcp, in its venv):
+cd C:\blender_mcp\mcp && .\.venv\Scripts\Activate.ps1 && uv run blender-mcp
+
+# Env: BLENDER_MCP_HOST=localhost  BLENDER_MCP_PORT=9876
+</code></pre>
+  <p class="small">Project MCP registration: <code>C:\Users\LENOVO\Desktop\Code_red\.mcp.json</code> registers "blender-mcp" (project-local, not global).</p>
+</div>
+
+<div class="callout bad"><strong>Do not begin EDGEGUARD implementation yet.</strong> This report completes the Blender MCP verification. EDGEGUARD Phase 3 (core simulation &amp; backend) begins only after user review of this report.</div>
+
+</div>
