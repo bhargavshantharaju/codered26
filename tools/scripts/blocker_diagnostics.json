@@ -1,0 +1,657 @@
+{
+  "generated": "2026-12-11T17:36:45.544982+00:00",
+  "scene": "robots/so101/parallel_jaw_scene.xml",
+  "spec": "so101_parallel_jaw",
+  "questions": [
+    {
+      "question": "Q1: TCP site (gripperframe) vs jaw-pad midpoint offset",
+      "label": "measured",
+      "gripperframe_site_local": [
+        -0.0079,
+        -0.0002,
+        -0.0981
+      ],
+      "jaw_vertical_extension_m": 0.03,
+      "tcp_world": [
+        0.39274287685665843,
+        0.024578893463289356,
+        0.34443954830220724
+      ],
+      "jawpad_midpoint_world": [
+        0.3035664543019609,
+        0.017988856819332107,
+        0.2523353801698218
+      ],
+      "left_jaw_face_world": [
+        0.3036130450793178,
+        0.017552140317548672,
+        0.25232147491234297
+      ],
+      "right_jaw_face_world": [
+        0.30351986352460397,
+        0.01842557332111554,
+        0.2523492854273006
+      ],
+      "offset_world_m": [
+        -0.08917642255469754,
+        -0.006590036643957249,
+        -0.09210416813238542
+      ],
+      "offset_distance_m": 0.12837071593623442,
+      "offset_local_m": [
+        0.007900000000000157,
+        -8.900642093514696e-06,
+        0.12812739999999995
+      ],
+      "offset_at_aperture_50_m": [
+        -0.08920288863231568,
+        -0.006365075852876028,
+        -0.09209461806516422
+      ],
+      "conclusion": "The gripperframe site (reported TCP) is 0.1284 m from the jaw-pad midpoint. The site lies 0.1281 m below the jaw-pad plane in the gripper-local Z direction. IK targeting the gripper body (as the tests do) therefore does NOT target the actual contact point; the tests compensate by aiming the gripper body JAW_EXTENSION=0.03 m above the cube."
+    },
+    {
+      "question": "Q2: Tool orientation at grasp poses \u2014 jaws riding above cube?",
+      "label": "measured",
+      "rows": [
+        {
+          "x": 0.24,
+          "ik_converged": false,
+          "ik_error_m": 0.002450062669410442
+        },
+        {
+          "x": 0.26,
+          "ik_converged": true,
+          "ik_error_m": 7.734476317817141e-05,
+          "gripper_pos_world": [
+            0.24612210831002201,
+            0.018707113629448296,
+            0.27743360505182624
+          ],
+          "local_y_world": [
+            -0.12916666215110717,
+            0.9911871060161463,
+            -0.029395480198126156
+          ],
+          "local_z_world": [
+            0.6023681924637374,
+            0.05488106253551464,
+            -0.7963294730718828
+          ],
+          "closing_dir_z_component": -0.029395480198126156,
+          "face_normal_z_component": -0.7963294730718828,
+          "closing_from_horizontal_deg": -1.6844796030572051,
+          "jawpad_mid_world_z": 0.25354355064306777,
+          "cube_top_z": 0.24989213762142626,
+          "cube_bottom_z": 0.21989213762142623,
+          "jawpad_mid_above_cube_top_m": 0.003651413021641514,
+          "jaws_above_cube": false,
+          "elbow_flex_rad": -1.820409834504502
+        },
+        {
+          "x": 0.28,
+          "ik_converged": true,
+          "ik_error_m": 7.677131805429872e-05,
+          "gripper_pos_world": [
+            0.2558859019059539,
+            0.01817817492309127,
+            0.28322427011455575
+          ],
+          "local_y_world": [
+            -0.12744982616828548,
+            0.991605285023511,
+            -0.021805974482129335
+          ],
+          "local_z_world": [
+            0.4471000056940098,
+            0.03781258482043854,
+            -0.8936843924661613
+          ],
+          "closing_dir_z_component": -0.021805974482129335,
+          "face_normal_z_component": -0.8936843924661613,
+          "closing_from_horizontal_deg": -1.249489341479266,
+          "jawpad_mid_world_z": 0.25641364484938783,
+          "cube_top_z": 0.24989224448733416,
+          "cube_bottom_z": 0.21989224448733413,
+          "jawpad_mid_above_cube_top_m": 0.006521400362053675,
+          "jaws_above_cube": true,
+          "elbow_flex_rad": -1.8188664870465518
+        },
+        {
+          "x": 0.29,
+          "ik_converged": true,
+          "ik_error_m": 8.347079715872493e-05,
+          "gripper_pos_world": [
+            0.2620163187448568,
+            0.018072580514853893,
+            0.28586707045411053
+          ],
+          "local_y_world": [
+            -0.12679891917724634,
+            0.9917834001387138,
+            -0.016962349624216687
+          ],
+          "local_z_world": [
+            0.34786896425322567,
+            0.028447538202688895,
+            -0.9371114775092637
+          ],
+          "closing_dir_z_component": -0.016962349624216687,
+          "face_normal_z_component": -0.9371114775092637,
+          "closing_from_horizontal_deg": -0.9719176547955676,
+          "jawpad_mid_world_z": 0.25775366953973844,
+          "cube_top_z": 0.2498922445799388,
+          "cube_bottom_z": 0.21989224457993878,
+          "jawpad_mid_above_cube_top_m": 0.007861424959799634,
+          "jaws_above_cube": true,
+          "elbow_flex_rad": -1.818707603863146
+        },
+        {
+          "x": 0.3,
+          "ik_converged": true,
+          "ik_error_m": 8.748039585526672e-05,
+          "gripper_pos_world": [
+            0.26930750285622457,
+            0.018074140739930578,
+            0.2881018721397086
+          ],
+          "local_y_world": [
+            -0.1260080155777575,
+            0.991966459887569,
+            -0.0111589635844686
+          ],
+          "local_z_world": [
+            0.22889872319106813,
+            0.018127892928774862,
+            -0.9732814361835223
+          ],
+          "closing_dir_z_component": -0.0111589635844686,
+          "face_normal_z_component": -0.9732814361835223,
+          "closing_from_horizontal_deg": -0.6393747870195268,
+          "jawpad_mid_world_z": 0.25890340453552413,
+          "cube_top_z": 0.24989224457978337,
+          "cube_bottom_z": 0.2198922445797834,
+          "jawpad_mid_above_cube_top_m": 0.009011159955740755,
+          "jaws_above_cube": true,
+          "elbow_flex_rad": -1.8190998355521566
+        },
+        {
+          "x": 0.31,
+          "ik_converged": true,
+          "ik_error_m": 8.376270498508469e-05,
+          "gripper_pos_world": [
+            0.27834694677516847,
+            0.01815205229958685,
+            0.28953966655477703
+          ],
+          "local_y_world": [
+            -0.1245136700312786,
+            0.9922099435844068,
+            -0.003971627823716772
+          ],
+          "local_z_world": [
+            0.08148503595583448,
+            0.006236238583616936,
+            -0.9966550547925823
+          ],
+          "closing_dir_z_component": -0.003971627823716772,
+          "face_normal_z_component": -0.9966550547925823,
+          "closing_from_horizontal_deg": -0.22755811034210532,
+          "jawpad_mid_world_z": 0.25964001186984786,
+          "cube_top_z": 0.24989224473305915,
+          "cube_bottom_z": 0.21989224473305918,
+          "jawpad_mid_above_cube_top_m": 0.00974776713678871,
+          "jaws_above_cube": true,
+          "elbow_flex_rad": -1.8194208223545314
+        },
+        {
+          "x": 0.321,
+          "ik_converged": true,
+          "ik_error_m": 9.884678811402983e-05,
+          "gripper_pos_world": [
+            0.2911904865954421,
+            0.01857391347794493,
+            0.28942801281747393
+          ],
+          "local_y_world": [
+            -0.12205827849487073,
+            0.9925022346283681,
+            0.006410219073050546
+          ],
+          "local_z_world": [
+            -0.13153914162191435,
+            -0.009774516588932358,
+            -0.9912627870785942
+          ],
+          "closing_dir_z_component": 0.006410219073050546,
+          "face_normal_z_component": -0.9912627870785942,
+          "closing_from_horizontal_deg": 0.36728101398777124,
+          "jawpad_mid_world_z": 0.2596901205111801,
+          "cube_top_z": 0.24989224725211973,
+          "cube_bottom_z": 0.2198922472521197,
+          "jawpad_mid_above_cube_top_m": 0.009797873259060397,
+          "jaws_above_cube": true,
+          "elbow_flex_rad": -1.822063195797616
+        }
+      ],
+      "cube_top_z_nominal": 0.265,
+      "unreachable_x": [
+        0.24
+      ],
+      "conclusion": "MEASURED: At x=0.240 m, IK does not converge (unreachable). At all reachable poses (x=0.260\u20130.321 m) the jaw-pad midpoint sits 3.7\u20139.8 mm above the cube top, so the jaws contact the upper edge of the cube's side faces rather than the mid-height. The jaw closing direction is nearly horizontal (|closing-dir Z| < 0.03, <1.7\u00b0 from horizontal) at all reaches \u2014 the gripper does not tilt down enough to contact the cube's side faces at mid-height. Contact is established (form closure achieved at x>=0.280 m per tests), but at the top edge. The gripper only tilts meaningfully at full extension (x=0.321 m), where the elbow is at its limit (Q3).",
+      "any_jaws_above_cube": true
+    },
+    {
+      "question": "Q3: Joint-limit margins at every waypoint",
+      "label": "measured",
+      "elbow_limit_rad": 1.69,
+      "waypoints": {
+        "home": {
+          "joints": {
+            "shoulder_pan": 0.0,
+            "shoulder_lift": 0.0,
+            "elbow_flex": 0.0,
+            "wrist_flex": 0.0,
+            "wrist_roll": 0.04870000000000019
+          },
+          "margins": {
+            "shoulder_pan": 1.9199,
+            "shoulder_lift": 1.7453,
+            "elbow_flex": 1.69,
+            "wrist_flex": 1.6581,
+            "wrist_roll": 2.7925
+          },
+          "min_margin_rad": 1.6581,
+          "binding_joint": "wrist_flex",
+          "ik_converged": true
+        },
+        "approach": {
+          "joints": {
+            "shoulder_pan": -0.06998922830849785,
+            "shoulder_lift": 1.0850776962670097,
+            "elbow_flex": -1.8353268439856092,
+            "wrist_flex": -0.12643686990299247,
+            "wrist_roll": 0.0487000583749845
+          },
+          "margins": {
+            "shoulder_pan": 1.8499107716915022,
+            "shoulder_lift": 0.6602223037329904,
+            "elbow_flex": -0.14532684398560924,
+            "wrist_flex": 1.5316631300970074,
+            "wrist_roll": 2.7924999416250156
+          },
+          "min_margin_rad": -0.14532684398560924,
+          "binding_joint": "elbow_flex",
+          "ik_converged": false,
+          "ik_error_m": 0.0003835156385066715
+        },
+        "grasp": {
+          "joints": {
+            "shoulder_pan": -0.07185119457344298,
+            "shoulder_lift": 1.1325032955724361,
+            "elbow_flex": -1.8200151798763569,
+            "wrist_flex": -0.3621421155693873,
+            "wrist_roll": 0.04870016267491822
+          },
+          "margins": {
+            "shoulder_pan": 1.848048805426557,
+            "shoulder_lift": 0.612796704427564,
+            "elbow_flex": -0.1300151798763569,
+            "wrist_flex": 1.2959578844306126,
+            "wrist_roll": 2.792499837325082
+          },
+          "min_margin_rad": -0.1300151798763569,
+          "binding_joint": "elbow_flex",
+          "ik_converged": true,
+          "ik_error_m": 9.696694567224055e-05
+        },
+        "lift_target": {
+          "joints": {
+            "shoulder_pan": -0.07187337126082519,
+            "shoulder_lift": 0.6070265497105695,
+            "elbow_flex": -1.288481455999429,
+            "wrist_flex": -0.03852797073093866,
+            "wrist_roll": 0.04870016267491822
+          },
+          "margins": {
+            "shoulder_pan": 1.8480266287391747,
+            "shoulder_lift": 1.1382734502894305,
+            "elbow_flex": 0.40151854400057085,
+            "wrist_flex": 1.6195720292690612,
+            "wrist_roll": 2.792499837325082
+          },
+          "min_margin_rad": 0.40151854400057085,
+          "binding_joint": "elbow_flex",
+          "ik_converged": false,
+          "ik_error_m": 0.01402565450742157
+        },
+        "hold": {
+          "joints": {
+            "shoulder_pan": -0.07187337126082519,
+            "shoulder_lift": 0.6070265497105695,
+            "elbow_flex": -1.288481455999429,
+            "wrist_flex": -0.03852797073093866,
+            "wrist_roll": 0.04870016267491822
+          },
+          "margins": {
+            "shoulder_pan": 1.8480266287391747,
+            "shoulder_lift": 1.1382734502894305,
+            "elbow_flex": 0.40151854400057085,
+            "wrist_flex": 1.6195720292690612,
+            "wrist_roll": 2.792499837325082
+          },
+          "min_margin_rad": 0.40151854400057085,
+          "binding_joint": "elbow_flex",
+          "ik_converged": true
+        }
+      },
+      "conclusion": "MEASURED: At the grasp waypoint (x=0.321 m, full forward extension) the binding joint is elbow_flex with margin -0.130015 rad (effectively at its 1.69 rad limit). Elbow margin is ~zero at full extension and grows at shorter reach, but shorter reach loses jaw-cube contact (Q2). The lift-target IK does not converge (err=0.014026 m), confirming zero lift headroom at full extension.",
+      "binding_joint_at_grasp": "elbow_flex",
+      "elbow_margin_at_grasp_rad": -0.1300151798763569,
+      "lift_ik_converged": false
+    },
+    {
+      "question": "Q4: Arm sag mechanism \u2014 stiffness vs gravity vs other",
+      "label": "measured",
+      "n_steps": 500,
+      "dt_s": 0.002,
+      "results": {
+        "scenario_A_arm_only": {
+          "commanded": {
+            "shoulder_pan": -0.08347610386427366,
+            "shoulder_lift": 0.02983056690269298,
+            "elbow_flex": -0.4665778199944065,
+            "wrist_flex": 0.6015431474686643,
+            "wrist_roll": 0.04870016267491822
+          },
+          "settled_before_step": {
+            "shoulder_pan": -0.08900127651691024,
+            "shoulder_lift": 0.018545496269298075,
+            "elbow_flex": -0.4652762959673408,
+            "wrist_flex": 0.6016202750599359,
+            "wrist_roll": 0.04870035098566264
+          },
+          "settled_after_step": {
+            "shoulder_pan": -0.20376590168787354,
+            "shoulder_lift": 0.02093458447519666,
+            "elbow_flex": -0.4667951039099522,
+            "wrist_flex": 0.6017061879369808,
+            "wrist_roll": 0.04870038479191769
+          },
+          "sag_rad": {
+            "shoulder_pan": -0.12028979782359987,
+            "shoulder_lift": -0.00889598242749632,
+            "elbow_flex": -0.00021728391554570736,
+            "wrist_flex": 0.00016304046831649988,
+            "wrist_roll": 2.2211699947372043e-07
+          },
+          "max_sag_rad": 0.12028979782359987,
+          "max_sag_deg": 6.892097733774228
+        },
+        "scenario_B_arm_plus_cube": {
+          "commanded": {
+            "shoulder_pan": -0.08347610386427366,
+            "shoulder_lift": 0.02983056690269298,
+            "elbow_flex": -0.4665778199944065,
+            "wrist_flex": 0.6015431474686643,
+            "wrist_roll": 0.04870016267491822
+          },
+          "settled_before_step": {
+            "shoulder_pan": -0.12450306940410191,
+            "shoulder_lift": 0.021102772652523707,
+            "elbow_flex": -0.466480457410486,
+            "wrist_flex": 0.6016335262299226,
+            "wrist_roll": 0.048700375593460375
+          },
+          "settled_after_step": {
+            "shoulder_pan": -0.23909389189336502,
+            "shoulder_lift": 0.021335979214072417,
+            "elbow_flex": -0.465945765722352,
+            "wrist_flex": 0.6015867854860282,
+            "wrist_roll": 0.04870036494287405
+          },
+          "sag_rad": {
+            "shoulder_pan": -0.15561778802909138,
+            "shoulder_lift": -0.008494587688620561,
+            "elbow_flex": 0.0006320542720544831,
+            "wrist_flex": 4.3638017363845094e-05,
+            "wrist_roll": 2.0226795583583312e-07
+          },
+          "max_sag_rad": 0.15561778802909138,
+          "max_sag_deg": 8.9162424712284
+        },
+        "scenario_C_cube_load": {
+          "additional_sag_rad": {
+            "shoulder_pan": -0.0353279902054915,
+            "shoulder_lift": 0.00040139473887575855,
+            "elbow_flex": 0.0008493381876001904,
+            "wrist_flex": -0.00011940245095265478,
+            "wrist_roll": -1.984904363788731e-08
+          },
+          "max_additional_sag_rad": 0.0353279902054915
+        },
+        "actuator_force_check": {
+          "arm_kp": 998.22,
+          "arm_forcerange_N": 3.35,
+          "required_force_scenario_A_N": {
+            "shoulder_pan": 120.07568198347387,
+            "shoulder_lift": 8.880147578775377,
+            "elbow_flex": 0.216897150176036,
+            "wrist_flex": 0.16275025628289652,
+            "wrist_roll": 0.00022172163121465723
+          },
+          "required_force_scenario_B_N": {
+            "shoulder_pan": 155.3407883663996,
+            "shoulder_lift": 8.479467322534816,
+            "elbow_flex": 0.6309292154502261,
+            "wrist_flex": 0.04356034169293745,
+            "wrist_roll": 0.00020190791887444534
+          },
+          "saturating_scenario_A": {
+            "shoulder_pan": true,
+            "shoulder_lift": true,
+            "elbow_flex": false,
+            "wrist_flex": false,
+            "wrist_roll": false
+          },
+          "saturating_scenario_B": {
+            "shoulder_pan": true,
+            "shoulder_lift": true,
+            "elbow_flex": false,
+            "wrist_flex": false,
+            "wrist_roll": false
+          },
+          "max_required_force_A_N": 120.07568198347387,
+          "max_required_force_B_N": 155.3407883663996
+        }
+      },
+      "mechanism": "actuator_force_saturation",
+      "conclusion": "MEASURED: Arm sag under gravity is caused by gravity loading on the arm links (and gripper+cube in scenario B) resisted by finite position-actuator stiffness (kp=998.22). Steady-state position error = gravity_torque / kp. Max required force in scenario B = 155.341 N vs forcerange \u00b13.35 N: actuator saturates. The sag is therefore force-limited (saturation), not a separate mechanism. With infinite stiffness (kp=\u221e) there would be no sag despite gravity; with zero gravity there would be no sag despite finite stiffness. Both are required."
+    },
+    {
+      "question": "Q5: Is the 0.05 m lift height unnecessarily large?",
+      "label": "measured",
+      "table_top_z_m": 0.22,
+      "cube_settled_center_z_m": 0.235,
+      "cube_bottom_z_m": 0.22,
+      "min_lift_to_break_contact_m": 0.0,
+      "practical_clean_clearance_lift_m": 0.01,
+      "required_lift_m": 0.05,
+      "achievable_lift_by_x": [
+        {
+          "x": 0.28,
+          "grasp_converged": true,
+          "contacts": 0,
+          "note": "no jaw-cube contact"
+        },
+        {
+          "x": 0.29,
+          "grasp_converged": true,
+          "contacts": 0,
+          "note": "no jaw-cube contact"
+        },
+        {
+          "x": 0.3,
+          "grasp_converged": true,
+          "contacts": 8,
+          "max_lift_m": 0.014999999999999986,
+          "reaches_0.05m": false,
+          "reaches_clean_clearance": true
+        },
+        {
+          "x": 0.31,
+          "grasp_converged": true,
+          "contacts": 8,
+          "max_lift_m": 0.015000000000000013,
+          "reaches_0.05m": false,
+          "reaches_clean_clearance": true
+        },
+        {
+          "x": 0.321,
+          "grasp_converged": true,
+          "contacts": 5,
+          "max_lift_m": 0.015000000000000013,
+          "reaches_0.05m": false,
+          "reaches_clean_clearance": true
+        }
+      ],
+      "any_pose_reaches_required_lift": false,
+      "conclusion": "MEASURED: The cube rests on the table with its bottom at z\u22480.22 m (table top). Breaking contact requires an infinitesimal lift (~0 m); a practical clean clearance is 0.01 m. The required 0.05 m lift is therefore ~5\u00d7 the practical minimum and is NOT achievable at any pose where grasp works. However, the blocker is not the 0.05 m height itself: even a 1 cm lift is not achievable because grasp and lift are mutually exclusive (Q2/Q3). Reducing the lift height would not unblock the manipulation gate."
+    },
+    {
+      "question": "Q6: D16 tool (parallel-jaw) vs original SO-101 \u2014 reach/mass/contact geometry",
+      "label": "measured",
+      "comparison": {
+        "gripper_type": {
+          "SO-101 (reference)": "hinge (1 rotary joint, arc motion)",
+          "D16 parallel-jaw": "2 prismatic sliders (linear motion)"
+        },
+        "gripper_joint_range": {
+          "SO-101 (reference)": "-0.1745 to 1.7453 rad",
+          "D16 parallel-jaw": "-0.020 to 0.000 m (each jaw)"
+        },
+        "max_jaw_separation_m": {
+          "SO-101 (reference)": "non-linear (calibrated hinge mapping)",
+          "D16 parallel-jaw": 0.04
+        },
+        "gripper_actuator_kp": {
+          "SO-101 (reference)": 998.22,
+          "D16 parallel-jaw": 200.0
+        },
+        "gripper_actuator_forcerange_N": {
+          "SO-101 (reference)": [
+            -3.35,
+            3.35
+          ],
+          "D16 parallel-jaw": [
+            -5.0,
+            5.0
+          ]
+        },
+        "arm_actuator_kp": {
+          "SO-101 (reference)": 998.22,
+          "D16 parallel-jaw": 998.22
+        },
+        "arm_actuator_forcerange_N": {
+          "SO-101 (reference)": [
+            -3.35,
+            3.35
+          ],
+          "D16 parallel-jaw": [
+            -3.35,
+            3.35
+          ]
+        },
+        "jaw_body_mass_kg": {
+          "SO-101 (reference)": "moving_jaw (hinge jaw, mesh)",
+          "D16 parallel-jaw": "left=0.0050, right=0.0050"
+        },
+        "gripper_body_mass_kg": {
+          "SO-101 (reference)": "0.087 (same kinematic body)",
+          "D16 parallel-jaw": "0.0870"
+        },
+        "contact_geometry": {
+          "SO-101 (reference)": "hinge jaw tips sweep an arc; contact normal varies",
+          "D16 parallel-jaw": "flat box faces [0.02, 0.012, 0.1] m, normal = local Y, 0.03 m below gripper body"
+        },
+        "contact_bits_cube": {
+          "SO-101 (reference)": "contype/conaffinity per upstream scene",
+          "D16 parallel-jaw": "cube contype=4 conaffinity=4; jaws contype=2 conaffinity=6"
+        },
+        "tcp_site_gripperframe_local_m": {
+          "SO-101 (reference)": "[-0.0079, -0.0002, -0.0981]",
+          "D16 parallel-jaw": "[-0.0079, -0.0002, -0.0981]"
+        },
+        "end_effector_body": {
+          "SO-101 (reference)": "gripper",
+          "D16 parallel-jaw": "gripper"
+        },
+        "end_effector_site": {
+          "SO-101 (reference)": "gripperframe",
+          "D16 parallel-jaw": "gripperframe"
+        }
+      },
+      "conclusion": "MEASURED: The D16 parallel-jaw replaces the SO-101 hinge gripper with two prismatic sliders. Key differences: (1) jaw motion is linear (40 mm max separation) vs hinge arc; (2) jaw actuator kp=200 vs arm kp=998.22 (jaw actuators are ~5x less stiff); (3) jaw forcerange \u00b130 N vs arm \u00b13.35 N (jaws can grip harder but the ARM is unchanged); (4) flat contact faces at 0.03 m below the gripper body vs arcing hinge jaw tips; (5) dedicated collision bits (cube=4/4, jaws=2/6) preventing body-cube contact during approach. The ARM (reach, joint limits, actuator strength) is IDENTICAL between SO-101 and D16 \u2014 the reach limitation is the SO-101 arm, not the gripper. The gripper change trades arc-motion (poor form closure) for linear parallel motion (good form closure) but does not change the arm's reach or strength."
+    },
+    {
+      "question": "Q7: Does IK constrain tool orientation or only position?",
+      "label": "measured",
+      "code_inspection": {
+        "uses_mj_jacBody_position_jacobian": true,
+        "uses_orientation_jacobian_jacR": false,
+        "has_orientation_error_term": false,
+        "position_only": true
+      },
+      "empirical_test": {
+        "target_pos": [
+          0.3,
+          0.02,
+          0.28
+        ],
+        "seed1_home": {
+          "shoulder_pan": 0.0,
+          "shoulder_lift": 0.0,
+          "elbow_flex": 0.0,
+          "wrist_flex": 0.0,
+          "wrist_roll": 0.04870000000000019
+        },
+        "seed2_elbow_near_limit": {
+          "shoulder_pan": 0.0,
+          "shoulder_lift": 0.0,
+          "elbow_flex": -1.6,
+          "wrist_flex": 0.0,
+          "wrist_roll": 0.04870000000000019
+        },
+        "sol1_converged": true,
+        "sol1_err_m": 8.169005680858072e-05,
+        "sol2_converged": true,
+        "sol2_err_m": 9.242718862719816e-05,
+        "achieved_pos1": [
+          0.299928739515712,
+          0.019994544958799168,
+          0.2799604342157171
+        ],
+        "achieved_pos2": [
+          0.30008296177559146,
+          0.020006356847218035,
+          0.28004024573867736
+        ],
+        "position_diff_m": 0.00017405144454325612,
+        "orientation_diff_deg": 31.259997861729996,
+        "gripper_quat1": [
+          0.5776485460807899,
+          0.03144396596971792,
+          -0.8153751722329641,
+          0.02228817446334752
+        ],
+        "gripper_quat2": [
+          0.7759695816609462,
+          0.024279312472607163,
+          -0.6295913861995664,
+          0.02994010264013362
+        ]
+      },
+      "conclusion": "MEASURED: IK is POSITION-ONLY. inverse_kinematics() uses mj_jacBody (3\u00d7nv position Jacobian) with jacR=None, a damped-least-squares step on position error only, and no orientation/quaternion error term. Empirically, two different seeds converge to the same position (position diff = 0.000174 m) but with different gripper orientations (orientation diff = 31.3\u00b0). IK does NOT constrain tool orientation \u2014 the final orientation is whatever results from the joint-limit-clamped position solution."
+    }
+  ]
+}

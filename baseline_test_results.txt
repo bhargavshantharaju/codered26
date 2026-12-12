@@ -1,0 +1,214 @@
+C:\Users\LENOVO\Desktop\Code_red\.venv\Lib\site-packages\pytest_asyncio\plugin.py:306: PytestDeprecationWarning: The configuration option "asyncio_default_fixture_loop_scope" is unset.
+The event loop scope for asynchronous fixtures will default to the fixture scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to "function" scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: "function", "class", "module", "package", "session". Set it to "fixture-scope" to keep the current behavior.
+
+  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))
+============================= test session starts =============================
+platform win32 -- Python 3.14.7, pytest-9.2.0, pluggy-1.7.0 -- C:\Users\LENOVO\Desktop\Code_red\.venv\Scripts\python.exe
+cachedir: .pytest_cache
+rootdir: C:\Users\LENOVO\Desktop\Code_red
+plugins: anyio-4.16.0, asyncio-1.5.0
+asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
+collecting ... collected 67 items
+
+tests/m0/test_so101_m0.py::test_scene_loads PASSED                       [  1%]
+tests/m0/test_so101_m0.py::test_model_loaded PASSED                      [  2%]
+tests/m0/test_so101_m0.py::test_all_joints_identified PASSED             [  4%]
+tests/m0/test_so101_m0.py::test_all_actuators_identified PASSED          [  5%]
+tests/m0/test_so101_m0.py::test_joint_limits_match_spec PASSED           [  7%]
+tests/m0/test_so101_m0.py::test_actuator_ctrl_ranges_match_spec PASSED   [  8%]
+tests/m0/test_so101_m0.py::test_end_effector_site_exists PASSED          [ 10%]
+tests/m0/test_so101_m0.py::test_set_joint_positions_within_limits PASSED [ 11%]
+tests/m0/test_so101_m0.py::test_set_joint_positions_out_of_range_raises PASSED [ 13%]
+tests/m0/test_so101_m0.py::test_move_gripper_aperture PASSED             [ 14%]
+tests/m0/test_so101_m0.py::test_gripper_mapping_calibrates PASSED        [ 16%]
+tests/m0/test_so101_m0.py::test_gripper_mapping_monotonic PASSED         [ 17%]
+tests/m0/test_so101_m0.py::test_gripper_mapping_roundtrip PASSED         [ 19%]
+tests/m0/test_so101_m0.py::test_gripper_mapping_invalid_inputs PASSED    [ 20%]
+tests/m0/test_so101_m0.py::test_gripper_separation_increases_with_aperture PASSED [ 22%]
+tests/m0/test_so101_m0.py::test_physics_stepping PASSED                  [ 23%]
+tests/m0/test_so101_m0.py::test_deterministic_reset PASSED               [ 25%]
+tests/m0/test_so101_m0.py::test_grasp_attempt_runs PASSED                [ 26%]
+tests/m0/test_so101_m0.py::test_offscreen_rendering PASSED               [ 28%]
+tests/m0/test_so101_m0.py::test_rendering_independent_of_stepping PASSED [ 29%]
+tests/m1/test_blocker_diagnostics.py::test_module_imports PASSED         [ 31%]
+tests/m1/test_blocker_diagnostics.py::test_q1_tcp_vs_jawpad_returns_structure PASSED [ 32%]
+tests/m1/test_blocker_diagnostics.py::test_q2_orientation_rows_structure PASSED [ 34%]
+tests/m1/test_blocker_diagnostics.py::test_q3_margins_structure_and_elbow_limit PASSED [ 35%]
+tests/m1/test_blocker_diagnostics.py::test_q4_sag_structure_and_saturation PASSED [ 37%]
+tests/m1/test_blocker_diagnostics.py::test_q5_lift_height_structure PASSED [ 38%]
+tests/m1/test_blocker_diagnostics.py::test_q6_comparison_structure PASSED [ 40%]
+tests/m1/test_blocker_diagnostics.py::test_q7_ik_position_only PASSED    [ 41%]
+tests/m1/test_blocker_diagnostics.py::test_json_report_has_all_seven_questions PASSED [ 43%]
+tests/m1/test_blocker_diagnostics.py::test_no_existing_files_modified PASSED [ 44%]
+tests/m1/test_contracts.py::test_state_defaults PASSED                   [ 46%]
+tests/m1/test_contracts.py::test_state_copy_is_deep PASSED               [ 47%]
+tests/m1/test_contracts.py::test_action_defaults PASSED                  [ 49%]
+tests/m1/test_contracts.py::test_action_with_targets PASSED              [ 50%]
+tests/m1/test_contracts.py::test_gripper_aperture_semantics PASSED       [ 52%]
+tests/m1/test_contracts.py::test_noop_changes_nothing PASSED             [ 53%]
+tests/m1/test_contracts.py::test_observation_defaults PASSED             [ 55%]
+tests/m1/test_mujoco_sim.py::test_sim_loads PASSED                       [ 56%]
+tests/m1/test_mujoco_sim.py::test_reset_returns_state PASSED             [ 58%]
+tests/m1/test_mujoco_sim.py::test_reset_is_deterministic PASSED          [ 59%]
+tests/m1/test_mujoco_sim.py::test_reset_with_seed_is_reproducible PASSED [ 61%]
+tests/m1/test_mujoco_sim.py::test_reset_without_seed_varies_cube PASSED  [ 62%]
+tests/m1/test_mujoco_sim.py::test_step_noop_advances_time PASSED         [ 64%]
+tests/m1/test_mujoco_sim.py::test_step_moves_joint PASSED                [ 65%]
+tests/m1/test_mujoco_sim.py::test_step_gripper_aperture PASSED           [ 67%]
+tests/m1/test_mujoco_sim.py::test_end_effector_position_reported PASSED  [ 68%]
+tests/m1/test_mujoco_sim.py::test_cube_state_reported PASSED             [ 70%]
+tests/m1/test_mujoco_sim.py::test_invalid_joint_rejected PASSED          [ 71%]
+tests/m1/test_mujoco_sim.py::test_unknown_joint_rejected PASSED          [ 73%]
+tests/m1/test_mujoco_sim.py::test_invalid_gripper_aperture_rejected PASSED [ 74%]
+tests/m1/test_mujoco_sim.py::test_valid_action_accepted PASSED           [ 76%]
+tests/m1/test_mujoco_sim.py::test_velocity_cap_clamps_large_command PASSED [ 77%]
+tests/m1/test_mujoco_sim.py::test_headless_runs_without_display PASSED   [ 79%]
+tests/m1/test_mujoco_sim.py::test_quat_roundtrip PASSED                  [ 80%]
+tests/m1/test_mujoco_sim.py::test_quat_mul_inverse PASSED                [ 82%]
+tests/m1/test_mujoco_sim.py::test_quat_rotate_identity PASSED            [ 83%]
+tests/m1/test_mujoco_sim.py::test_local_to_world_identity PASSED         [ 85%]
+tests/m1/test_mujoco_sim.py::test_scene_hash_unchanged PASSED            [ 86%]
+tests/m1/test_parallel_jaw.py::test_same_robot_interface_drives_parallel_jaw PASSED [ 88%]
+tests/m1/test_parallel_jaw.py::test_jaw_opening_linear PASSED            [ 89%]
+tests/m1/test_parallel_jaw.py::test_jaw_separation_matches_aperture PASSED [ 91%]
+tests/m1/test_parallel_jaw.py::test_jaw_cube_contact_detected PASSED     [ 92%]
+tests/m1/test_parallel_jaw.py::test_grasp_lift_release_parallel_jaw FAILED [ 94%]
+tests/m1/test_parallel_jaw.py::test_grasp_only_at_reachable_nominal PASSED [ 95%]
+tests/m1/test_parallel_jaw.py::test_grasp_only_at_limited_joint_margin PASSED [ 97%]
+tests/m1/test_parallel_jaw.py::test_unreachable_boundary_pose PASSED     [ 98%]
+tests/m1/test_parallel_jaw.py::test_grasp_lift_at_validated_nominal FAILED [100%]
+
+================================== FAILURES ===================================
+____________________ test_grasp_lift_release_parallel_jaw _____________________
+
+pj_sim = <simulation.mujoco_sim.MuJoCoSim object at 0x0000025D648F5010>
+
+    def test_grasp_lift_release_parallel_jaw(pj_sim):
+        """Full grasp-lift-hold-release cycle succeeds with parallel-jaw gripper."""
+        sim = pj_sim
+        cube_start = sim.get_state().cube_position.copy()
+        assert cube_start is not None
+    
+        import mujoco
+    
+        # Jaw contact faces sit JAW_EXTENSION below the gripper body, so position
+        # the gripper body above the cube by JAW_EXTENSION. The jaws then close on
+        # the cube at its height while the body clears the cube (no body-cube
+        # collision). IK targets the gripper BODY (not the gripperframe site).
+        grasp_body = cube_start.copy()
+        grasp_body[2] += JAW_EXTENSION
+        q_sol, _, _ = inverse_kinematics(
+            sim._model, sim._data, grasp_body, body_name="gripper", max_iters=200
+        )
+        set_joint_positions(
+            sim._model,
+            sim._data,
+            {name: float(q_sol[i]) for i, name in enumerate(PARALLEL_JAW_SPEC.arm_joint_names)},
+        )
+        mujoco.mj_forward(sim._model, sim._data)
+    
+        # Gradual close so both jaws capture the cube with compression (form
+        # closure) instead of one jaw shoving it aside on a single dynamic step.
+        for ap in np.linspace(100.0, 0.0, 12):
+            sim.step(Action(gripper_aperture=float(ap)))
+            for _ in range(80):
+                mujoco.mj_step(sim._model, sim._data)
+    
+        cube_at_lift = sim.get_state().cube_position.copy()
+    
+        # Lift vertically: IK targets the gripper body position (not the site
+        # position reported by get_state().ee_position, which sits below the body).
+        # Lift amount kept within the arm's reachable workspace.
+        body_pos = forward_kinematics(sim._model, sim._data, "gripper")
+        lift_target = body_pos.copy()
+        lift_target[2] += 0.05
+        q_sol, _, _ = inverse_kinematics(
+            sim._model, sim._data, lift_target, body_name="gripper", max_iters=200
+        )
+        set_joint_positions(
+            sim._model,
+            sim._data,
+            {name: float(q_sol[i]) for i, name in enumerate(PARALLEL_JAW_SPEC.arm_joint_names)},
+        )
+        mujoco.mj_forward(sim._model, sim._data)
+    
+        # Hold under gravity
+        for _ in range(300):
+            mujoco.mj_step(sim._model, sim._data)
+        cube_at_hold = sim.get_state().cube_position.copy()
+    
+        # Release
+        sim.step(Action(gripper_aperture=100.0))
+        for _ in range(200):
+            mujoco.mj_step(sim._model, sim._data)
+        cube_after_release = sim.get_state().cube_position.copy()
+    
+        # Assertions
+        vdrift = float(cube_at_hold[2] - cube_at_lift[2])
+>       assert vdrift > 0.02, f"cube not lifted: vertical drift {vdrift:.4f} m"
+E       AssertionError: cube not lifted: vertical drift -0.0000 m
+E       assert -8.790197755237372e-07 > 0.02
+
+tests\m1\test_parallel_jaw.py:238: AssertionError
+____________________ test_grasp_lift_at_validated_nominal _____________________
+
+pj_sim = <simulation.mujoco_sim.MuJoCoSim object at 0x0000025D648F5390>
+
+    def test_grasp_lift_at_validated_nominal(pj_sim):
+        """Full grasp+lift at the best validated nominal pose x=0.280 m.
+    
+        Honestly reports FAILURE: per grasp_lift_tradeoff.py, NO pose achieves
+        both grasp AND lift. At x=0.280 m contact IS established but the body
+        sags under gravity during the hold (vertical drift = 0), so the cube is
+        not lifted. This test asserts the lift criteria and fails, documenting
+        that the manipulation gate is blocked even at the best nominal pose.
+        """
+        sim = pj_sim
+        cube_start = sim.get_state().cube_position.copy()
+        cube_start[0] = 0.280
+        model, data = sim._model, sim._data
+        cube_jid = mujoco.mj_name2id(model, mujoco.mjtObj.mjOBJ_JOINT, "cube_joint")
+        qadr = int(model.joint(cube_jid).qposadr[0])
+        data.qpos[qadr:qadr + 3] = cube_start
+        data.qpos[qadr + 3:qadr + 7] = np.array([1.0, 0.0, 0.0, 0.0])
+        data.qvel[qadr:qadr + 6] = 0.0
+        mujoco.mj_forward(model, data)
+    
+        # Contact is established at x=0.280 (grasp works).
+        err, converged = _approach_and_grasp(sim, cube_start)
+        assert converged, f"IK did not converge at x=0.280 (err={err:.6f})"
+        assert _count_jaw_cube_contacts(sim) > 0, "no jaw-cube contact at x=0.280"
+    
+        # Lift: IK to body_pos + 0.05 m Z, hold, then check vertical drift.
+        body_pos = forward_kinematics(model, data, "gripper")
+        lift_target = body_pos.copy()
+        lift_target[2] += 0.05
+        q_sol, _, _ = inverse_kinematics(
+            model, data, lift_target, body_name="gripper", max_iters=200
+        )
+        set_joint_positions(
+            model,
+            data,
+            {name: float(q_sol[i]) for i, name in enumerate(PARALLEL_JAW_SPEC.arm_joint_names)},
+        )
+        mujoco.mj_forward(model, data)
+    
+        cube_at_lift = sim.get_state().cube_position.copy()
+        for _ in range(300):
+            mujoco.mj_step(model, data)
+        cube_at_hold = sim.get_state().cube_position.copy()
+    
+        vdrift = float(cube_at_hold[2] - cube_at_lift[2])
+        # Honest assertion: lift is NOT achievable at x=0.280 (body sags, vdrift = 0).
+>       assert vdrift > 0.02, (
+            f"cube not lifted at validated nominal x=0.280: vertical drift {vdrift:.4f} m "
+            f"(manipulation gate blocked — grasp and lift are mutually exclusive)"
+        )
+E       AssertionError: cube not lifted at validated nominal x=0.280: vertical drift 0.0003 m (manipulation gate blocked — grasp and lift are mutually exclusive)
+E       assert 0.0003356813004069259 > 0.02
+
+tests\m1\test_parallel_jaw.py:446: AssertionError
+=========================== short test summary info ===========================
+FAILED tests/m1/test_parallel_jaw.py::test_grasp_lift_release_parallel_jaw - ...
+FAILED tests/m1/test_parallel_jaw.py::test_grasp_lift_at_validated_nominal - ...
+======================== 2 failed, 65 passed in 30.46s ========================

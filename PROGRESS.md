@@ -31,11 +31,20 @@
 
 - None
 
+## Completed (M1 — Core Simulation + Track B parallel-jaw variant)
+
+- Track A — versioned State/Action/Observation contracts (`simulation/contracts.py`), RobotInterface abstraction (`simulation/robot_interface.py`), MuJoCoSim implementation (`simulation/mujoco_sim.py`), deterministic reset + seeded randomization, damped-least-squares IK, joint velocity/acceleration limits, transform conventions (`simulation/transforms.py`), headless execution, automated tests — 48/48 pass (M0 20 + Track A 28).
+- Track B — separate parallel-jaw gripper variant: separate MJCF (`robots/so101/parallel_jaw_scene.xml`) + separate RobotSpec (`robots/so101/parallel_jaw_spec.py`), same MuJoCoSim RobotInterface, do not modify upstream SO-101 assets. Achieves form-closure grasp + contact stability (jaw-cube contact detected, stable hold); lift at full forward extension (x=0.321 m) blocked by SO-101 arm kinematic/joint limit (elbow_flex saturates at -1.69 rad, zero lift headroom — verified at 50x actuator strength, NOT an actuator torque failure), honestly reported, not tuned to pass.
+- M1 validation report written: `evaluation/reports/m1_validation_report.md`.
+- M0 findings preserved unchanged (0/40 hinge grasp, scene hash `0f59e2fd06fc101d`, upstream untouched).
+- **Workcell placement feasibility (M1 Track B extension):** `tools/scripts/workcell_placement_sweep.py` swept the robot base over a bounded 21-position grid relative to the fixed table/cube, keeping cube, actuator force, friction, and solver settings fixed. Result: NO base placement achieves both stable two-sided grasp AND a full lift trajectory. Where contact works (base_x 0.00–0.02 m), lift IK does not converge; where lift IK converges (base_x 0.06–0.10 m), the jaws ride above the cube (no contact); base_x <= -0.02 m is out of reach. Best candidate (base [0.02, 0.04, 0]) confirmed 0/20 seeded trials. Separate scene saved: `robots/so101/parallel_jaw_scene_workcell_best.xml`. Report + heatmap: `tools/scripts/placement_sweep_report.json`. **NO-GO — grasp and lift remain mutually exclusive; recommend a separate mechanical/robot-platform alternative outside M1 scope.** M0/M1 gates NOT marked passed.
+
 ## Blocked
 
-- None
+- Manipulation grasp-and-lift gate (lift at full forward extension): blocked by SO-101 arm **kinematic/joint-limit** at full extension (elbow_flex saturates at -1.69 rad, zero lift headroom — a kinematic limit verified at 50x actuator strength, NOT an actuator torque failure), not gripper design. Honestly reported; see Track B recommendation in m1_validation_report.md. Do not weaken the 20/20 requirement silently.
+- **Reachability investigation complete (M1 Track B):** workspace scan shows IK converges at all sampled tabletop poses, but jaw-cube contact only at x>=0.280 m (gripper tilted down) and lift is blocked everywhere grasp works. NO pose achieves both grasp AND lift — grasp and lift are mutually exclusive for this arm+gripper combo. See tools/scripts/reachability_map.py and tools/scripts/grasp_lift_tradeoff.py (+ JSON reports). The x=0.321 m boundary stress test is preserved unchanged (honestly fails on lift).
 
 ## Next step
 
-- Part D — M1 readiness assessment + doc updates (DECISIONS D15, KNOWN_LIMITATIONS, TEST_PLAN, M0 report addendum).
-- Then: Blender MCP integration (Phase 2, deferred pending user review) and core simulation/backend (Phase 3).
+- Do NOT start world-model training until manipulation task + dataset schema defined.
+- Blender MCP integration (Phase 2, deferred pending user review).

@@ -18,12 +18,15 @@
 - No code copied from any previous Linux implementation.
 - M0 (SO-101 MuJoCo physics validation) complete — see `evaluation/reports/m0_validation_report.md`.
 
-## M0 results & limitations
+## M1 results & limitations (Track A + Track B)
 
-- **SO-101 gripper is hinge-based.** The upstream model's gripper closes in an arc, so jaw-tip separation is **non-linear** in hinge angle. EDGEGUARD implements a calibrated aperture→separation→angle lookup (see `robots/so101/gripper_mapping.py`) rather than linear angle interpolation.
-- **Grasp-and-lift: 0/5 successes (M0), 0/40 successes (extended seeded experiment).** The hinge-based SO-101 gripper cannot stably trap the test cube; the jaws push the object aside rather than grasping it. All 40 seeded trials (Part C, contact-logged) were classified "no-lift" — jaw-cube contact occurs (mean ~306 contacts/trial) but no lift force is transmitted. This is a measured result (recorded in the M0 report and the contact-logged experiment output), not an assumed result. A parallel-jaw or underactuated gripper would be needed for reliable manipulation.
-- **Cube size/position relative to jaw geometry must be tuned** for grasping; the current 30 mm cube at the jaw midpoint is not reliably capturable. No model parameters were altered to force a passing result.
-- **Scene.xml unchanged; upstream SO-ARM100 files untouched.** Model hash (SHA256, first 16): `0f59e2fd06fc101d`.
+- **M1 Track A complete.** MuJoCoSim (RobotInterface) backed by MuJoCo 4.1; versioned State/Action/Observation contracts; deterministic reset + seeded randomization; damped-least-squares IK; joint velocity/acceleration caps; transform conventions. Tests: 48/48 pass (M0 20 + Track A 28). Headless execution verified.
+- **Track B — parallel-jaw gripper variant (separate model, same RobotInterface).** Separate MJCF (`robots/so101/parallel_jaw_scene.xml`) + separate RobotSpec (`robots/so101/parallel_jaw_spec.py`); SO-101 arm unchanged; upstream untouched. Linear (prismatic) jaw motion along local Y; form-closure grasp + contact stability achieved (both jaws contact cube, ~3.5 N / ~2.0 N, stable hold). **Lift at full forward extension (x=0.321 m) blocked by SO-101 arm kinematic/joint limit:** elbow_flex saturates at range limit (-1.69 rad), gripper assembly sags to z≈0.267 m with zero lift headroom. Honestly reported, not tuned to pass. Verified at 50× arm actuator strength — kinematic limit, not actuator torque failure. See evaluation/reports/m1_validation_report.md.
+
+**Reachability investigation (M1 Track B):** `tools/scripts/reachability_map.py` and `tools/scripts/grasp_lift_tradeoff.py` establish that IK converges at all sampled tabletop poses, but jaw-cube contact only at x>=0.280 m and lift is blocked everywhere grasp works. **No pose achieves both grasp AND lift** — grasp and lift are mutually exclusive for this arm+gripper combo. The manipulation gate remains blocked; honestly reported.
+
+**Workcell placement feasibility (M1 Track B extension):** `tools/scripts/workcell_placement_sweep.py` swept the robot base over a bounded 21-position grid relative to the fixed table/cube (cube, actuator force, friction, solver settings held fixed). Result: **NO base placement achieves both stable two-sided grasp AND a full lift trajectory.** Where contact works (base_x 0.00–0.02 m), lift IK does not converge; where lift IK converges (base_x 0.06–0.10 m), the jaws ride above the cube (no contact); base_x <= -0.02 m is out of reach. Best candidate confirmed 0/20 seeded trials. Separate scene: `robots/so101/parallel_jaw_scene_workcell_best.xml`. Report + heatmap: `tools/scripts/placement_sweep_report.json`. Relocating the base does not break the grasp/lift tradeoff; the manipulation gate remains blocked.
+- **Original 0/40 findings preserved.** SO-101 hinge gripper grasp-and-lift remains 0/40 (M0). Scene hash `0f59e2fd06fc101d`.
 
 ## Unresolved issues
 

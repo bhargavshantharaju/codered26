@@ -1,0 +1,1836 @@
+{
+  "generated": "2026-12-08T20:16:33.481493+00:00",
+  "scene_base": "robots/so101/parallel_jaw_scene.xml",
+  "cube_world_pos": [
+    0.321,
+    0.02,
+    0.25
+  ],
+  "grasp_body_z": 0.28,
+  "lift_height_m": 0.05,
+  "hold_seconds": 2.0,
+  "acceptance": {
+    "lift_min_m": 0.02,
+    "vertical_drift_max_m": 0.002,
+    "slip_max_m": 0.02,
+    "required_trials": 20,
+    "required_successes": 20
+  },
+  "base_sweep_grid": {
+    "base_x": [
+      -0.1,
+      -0.06,
+      -0.02,
+      0.0,
+      0.02,
+      0.06,
+      0.1
+    ],
+    "base_y": [
+      -0.04,
+      0.0,
+      0.04
+    ],
+    "base_z": 0.0
+  },
+  "coarse_results": [
+    {
+      "cube_pos": [
+        0.321,
+        0.02,
+        0.25
+      ],
+      "approach_ik_converged": false,
+      "approach_ik_error_m": 0.08001441237757036,
+      "elbow_margin_grasp_rad": null,
+      "jaw_cube_contact_count": 0,
+      "left_jaw_contact": false,
+      "right_jaw_contact": false,
+      "opposite_face_contact": false,
+      "contact_normal_alignment": null,
+      "jaw_table_collision": false,
+      "cube_movement_during_closure_m": null,
+      "cube_pos_at_grasp": null,
+      "lift_ik_converged": null,
+      "lift_ik_error_m": null,
+      "cube_pos_at_lift": null,
+      "lift_achieved_m": null,
+      "vertical_drift_over_hold_m": null,
+      "hold_drift_ok": null,
+      "min_elbow_margin_hold_rad": null,
+      "dropped_after_release": null,
+      "trial_success": false,
+      "notes": [
+        "approach-ik-did-not-converge"
+      ],
+      "base_pos": [
+        -0.1,
+        -0.04,
+        0.0
+      ],
+      "cube_rel_to_base": [
+        0.42100000000000004,
+        0.06,
+        0.25
+      ]
+    },
+    {
+      "cube_pos": [
+        0.321,
+        0.02,
+        0.25
+      ],
+      "approach_ik_converged": false,
+      "approach_ik_error_m": 0.07623817146651636,
+      "elbow_margin_grasp_rad": null,
+      "jaw_cube_contact_count": 0,
+      "left_jaw_contact": false,
+      "right_jaw_contact": false,
+      "opposite_face_contact": false,
+      "contact_normal_alignment": null,
+      "jaw_table_collision": false,
+      "cube_movement_during_closure_m": null,
+      "cube_pos_at_grasp": null,
+      "lift_ik_converged": null,
+      "lift_ik_error_m": null,
+      "cube_pos_at_lift": null,
+      "lift_achieved_m": null,
+      "vertical_drift_over_hold_m": null,
+      "hold_drift_ok": null,
+      "min_elbow_margin_hold_rad": null,
+      "dropped_after_release": null,
+      "trial_success": false,
+      "notes": [
+        "approach-ik-did-not-converge"
+      ],
+      "base_pos": [
+        -0.1,
+        0.0,
+        0.0
+      ],
+      "cube_rel_to_base": [
+        0.42100000000000004,
+        0.02,
+        0.25
+      ]
+    },
+    {
+      "cube_pos": [
+        0.321,
+        0.02,
+        0.25
+      ],
+      "approach_ik_converged": false,
+      "approach_ik_error_m": 0.07623817061535096,
+      "elbow_margin_grasp_rad": null,
+      "jaw_cube_contact_count": 0,
+      "left_jaw_contact": false,
+      "right_jaw_contact": false,
+      "opposite_face_contact": false,
+      "contact_normal_alignment": null,
+      "jaw_table_collision": false,
+      "cube_movement_during_closure_m": null,
+      "cube_pos_at_grasp": null,
+      "lift_ik_converged": null,
+      "lift_ik_error_m": null,
+      "cube_pos_at_lift": null,
+      "lift_achieved_m": null,
+      "vertical_drift_over_hold_m": null,
+      "hold_drift_ok": null,
+      "min_elbow_margin_hold_rad": null,
+      "dropped_after_release": null,
+      "trial_success": false,
+      "notes": [
+        "approach-ik-did-not-converge"
+      ],
+      "base_pos": [
+        -0.1,
+        0.04,
+        0.0
+      ],
+      "cube_rel_to_base": [
+        0.42100000000000004,
+        -0.02,
+        0.25
+      ]
+    },
+    {
+      "cube_pos": [
+        0.321,
+        0.02,
+        0.25
+      ],
+      "approach_ik_converged": false,
+      "approach_ik_error_m": 0.04452261889438224,
+      "elbow_margin_grasp_rad": null,
+      "jaw_cube_contact_count": 0,
+      "left_jaw_contact": false,
+      "right_jaw_contact": false,
+      "opposite_face_contact": false,
+      "contact_normal_alignment": null,
+      "jaw_table_collision": false,
+      "cube_movement_during_closure_m": null,
+      "cube_pos_at_grasp": null,
+      "lift_ik_converged": null,
+      "lift_ik_error_m": null,
+      "cube_pos_at_lift": null,
+      "lift_achieved_m": null,
+      "vertical_drift_over_hold_m": null,
+      "hold_drift_ok": null,
+      "min_elbow_margin_hold_rad": null,
+      "dropped_after_release": null,
+      "trial_success": false,
+      "notes": [
+        "approach-ik-did-not-converge"
+      ],
+      "base_pos": [
+        -0.06,
+        -0.04,
+        0.0
+      ],
+      "cube_rel_to_base": [
+        0.381,
+        0.06,
+        0.25
+      ]
+    },
+    {
+      "cube_pos": [
+        0.321,
+        0.02,
+        0.25
+      ],
+      "approach_ik_converged": false,
+      "approach_ik_error_m": 0.04040759211079559,
+      "elbow_margin_grasp_rad": null,
+      "jaw_cube_contact_count": 0,
+      "left_jaw_contact": false,
+      "right_jaw_contact": false,
+      "opposite_face_contact": false,
+      "contact_normal_alignment": null,
+      "jaw_table_collision": false,
+      "cube_movement_during_closure_m": null,
+      "cube_pos_at_grasp": null,
+      "lift_ik_converged": null,
+      "lift_ik_error_m": null,
+      "cube_pos_at_lift": null,
+      "lift_achieved_m": null,
+      "vertical_drift_over_hold_m": null,
+      "hold_drift_ok": null,
+      "min_elbow_margin_hold_rad": null,
+      "dropped_after_release": null,
+      "trial_success": false,
+      "notes": [
+        "approach-ik-did-not-converge"
+      ],
+      "base_pos": [
+        -0.06,
+        0.0,
+        0.0
+      ],
+      "cube_rel_to_base": [
+        0.381,
+        0.02,
+        0.25
+      ]
+    },
+    {
+      "cube_pos": [
+        0.321,
+        0.02,
+        0.25
+      ],
+      "approach_ik_converged": false,
+      "approach_ik_error_m": 0.04040759118254195,
+      "elbow_margin_grasp_rad": null,
+      "jaw_cube_contact_count": 0,
+      "left_jaw_contact": false,
+      "right_jaw_contact": false,
+      "opposite_face_contact": false,
+      "contact_normal_alignment": null,
+      "jaw_table_collision": false,
+      "cube_movement_during_closure_m": null,
+      "cube_pos_at_grasp": null,
+      "lift_ik_converged": null,
+      "lift_ik_error_m": null,
+      "cube_pos_at_lift": null,
+      "lift_achieved_m": null,
+      "vertical_drift_over_hold_m": null,
+      "hold_drift_ok": null,
+      "min_elbow_margin_hold_rad": null,
+      "dropped_after_release": null,
+      "trial_success": false,
+      "notes": [
+        "approach-ik-did-not-converge"
+      ],
+      "base_pos": [
+        -0.06,
+        0.04,
+        0.0
+      ],
+      "cube_rel_to_base": [
+        0.381,
+        -0.02,
+        0.25
+      ]
+    },
+    {
+      "cube_pos": [
+        0.321,
+        0.02,
+        0.25
+      ],
+      "approach_ik_converged": false,
+      "approach_ik_error_m": 0.010075744010360304,
+      "elbow_margin_grasp_rad": null,
+      "jaw_cube_contact_count": 0,
+      "left_jaw_contact": false,
+      "right_jaw_contact": false,
+      "opposite_face_contact": false,
+      "contact_normal_alignment": null,
+      "jaw_table_collision": false,
+      "cube_movement_during_closure_m": null,
+      "cube_pos_at_grasp": null,
+      "lift_ik_converged": null,
+      "lift_ik_error_m": null,
+      "cube_pos_at_lift": null,
+      "lift_achieved_m": null,
+      "vertical_drift_over_hold_m": null,
+      "hold_drift_ok": null,
+      "min_elbow_margin_hold_rad": null,
+      "dropped_after_release": null,
+      "trial_success": false,
+      "notes": [
+        "approach-ik-did-not-converge"
+      ],
+      "base_pos": [
+        -0.02,
+        -0.04,
+        0.0
+      ],
+      "cube_rel_to_base": [
+        0.341,
+        0.06,
+        0.25
+      ]
+    },
+    {
+      "cube_pos": [
+        0.321,
+        0.02,
+        0.25
+      ],
+      "approach_ik_converged": false,
+      "approach_ik_error_m": 0.005572325228546178,
+      "elbow_margin_grasp_rad": null,
+      "jaw_cube_contact_count": 0,
+      "left_jaw_contact": false,
+      "right_jaw_contact": false,
+      "opposite_face_contact": false,
+      "contact_normal_alignment": null,
+      "jaw_table_collision": false,
+      "cube_movement_during_closure_m": null,
+      "cube_pos_at_grasp": null,
+      "lift_ik_converged": null,
+      "lift_ik_error_m": null,
+      "cube_pos_at_lift": null,
+      "lift_achieved_m": null,
+      "vertical_drift_over_hold_m": null,
+      "hold_drift_ok": null,
+      "min_elbow_margin_hold_rad": null,
+      "dropped_after_release": null,
+      "trial_success": false,
+      "notes": [
+        "approach-ik-did-not-converge"
+      ],
+      "base_pos": [
+        -0.02,
+        0.0,
+        0.0
+      ],
+      "cube_rel_to_base": [
+        0.341,
+        0.02,
+        0.25
+      ]
+    },
+    {
+      "cube_pos": [
+        0.321,
+        0.02,
+        0.25
+      ],
+      "approach_ik_converged": false,
+      "approach_ik_error_m": 0.0055723242114580854,
+      "elbow_margin_grasp_rad": null,
+      "jaw_cube_contact_count": 0,
+      "left_jaw_contact": false,
+      "right_jaw_contact": false,
+      "opposite_face_contact": false,
+      "contact_normal_alignment": null,
+      "jaw_table_collision": false,
+      "cube_movement_during_closure_m": null,
+      "cube_pos_at_grasp": null,
+      "lift_ik_converged": null,
+      "lift_ik_error_m": null,
+      "cube_pos_at_lift": null,
+      "lift_achieved_m": null,
+      "vertical_drift_over_hold_m": null,
+      "hold_drift_ok": null,
+      "min_elbow_margin_hold_rad": null,
+      "dropped_after_release": null,
+      "trial_success": false,
+      "notes": [
+        "approach-ik-did-not-converge"
+      ],
+      "base_pos": [
+        -0.02,
+        0.04,
+        0.0
+      ],
+      "cube_rel_to_base": [
+        0.341,
+        -0.02,
+        0.25
+      ]
+    },
+    {
+      "cube_pos": [
+        0.321,
+        0.02,
+        0.25
+      ],
+      "approach_ik_converged": true,
+      "approach_ik_error_m": 9.602230943391215e-05,
+      "elbow_margin_grasp_rad": 0.863518614928619,
+      "jaw_cube_contact_count": 6,
+      "left_jaw_contact": true,
+      "right_jaw_contact": true,
+      "opposite_face_contact": true,
+      "contact_normal_alignment": -1.0000000000000002,
+      "jaw_table_collision": false,
+      "cube_movement_during_closure_m": 0.015308566185583392,
+      "cube_pos_at_grasp": [
+        0.3234487000198963,
+        0.020294184962575547,
+        0.2348914089975689
+      ],
+      "lift_ik_converged": false,
+      "lift_ik_error_m": 0.0180025295792577,
+      "cube_pos_at_lift": null,
+      "lift_achieved_m": null,
+      "vertical_drift_over_hold_m": null,
+      "hold_drift_ok": null,
+      "min_elbow_margin_hold_rad": null,
+      "dropped_after_release": null,
+      "trial_success": false,
+      "notes": [
+        "lift-ik-did-not-converge"
+      ],
+      "base_pos": [
+        0.0,
+        -0.04,
+        0.0
+      ],
+      "cube_rel_to_base": [
+        0.321,
+        0.06,
+        0.25
+      ]
+    },
+    {
+      "cube_pos": [
+        0.321,
+        0.02,
+        0.25
+      ],
+      "approach_ik_converged": true,
+      "approach_ik_error_m": 9.054939829254787e-05,
+      "elbow_margin_grasp_rad": 0.9969188726301534,
+      "jaw_cube_contact_count": 9,
+      "left_jaw_contact": true,
+      "right_jaw_contact": true,
+      "opposite_face_contact": true,
+      "contact_normal_alignment": -1.0000000000000002,
+      "jaw_table_collision": false,
+      "cube_movement_during_closure_m": 0.015198151847567551,
+      "cube_pos_at_grasp": [
+        0.31937884336951006,
+        0.020403837189046405,
+        0.23489395530637214
+      ],
+      "lift_ik_converged": false,
+      "lift_ik_error_m": 0.01800251824386837,
+      "cube_pos_at_lift": null,
+      "lift_achieved_m": null,
+      "vertical_drift_over_hold_m": null,
+      "hold_drift_ok": null,
+      "min_elbow_margin_hold_rad": null,
+      "dropped_after_release": null,
+      "trial_success": false,
+      "notes": [
+        "lift-ik-did-not-converge"
+      ],
+      "base_pos": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "cube_rel_to_base": [
+        0.321,
+        0.02,
+        0.25
+      ]
+    },
+    {
+      "cube_pos": [
+        0.321,
+        0.02,
+        0.25
+      ],
+      "approach_ik_converged": true,
+      "approach_ik_error_m": 9.054344975947436e-05,
+      "elbow_margin_grasp_rad": 0.9969190712481373,
+      "jaw_cube_contact_count": 9,
+      "left_jaw_contact": true,
+      "right_jaw_contact": true,
+      "opposite_face_contact": true,
+      "contact_normal_alignment": -1.0000000000000002,
+      "jaw_table_collision": false,
+      "cube_movement_during_closure_m": 0.01527197144538299,
+      "cube_pos_at_grasp": [
+        0.3193520584256831,
+        0.02151418275303495,
+        0.23489289402345231
+      ],
+      "lift_ik_converged": false,
+      "lift_ik_error_m": 0.018002540108038586,
+      "cube_pos_at_lift": null,
+      "lift_achieved_m": null,
+      "vertical_drift_over_hold_m": null,
+      "hold_drift_ok": null,
+      "min_elbow_margin_hold_rad": null,
+      "dropped_after_release": null,
+      "trial_success": false,
+      "notes": [
+        "lift-ik-did-not-converge"
+      ],
+      "base_pos": [
+        0.0,
+        0.04,
+        0.0
+      ],
+      "cube_rel_to_base": [
+        0.321,
+        -0.02,
+        0.25
+      ]
+    },
+    {
+      "cube_pos": [
+        0.321,
+        0.02,
+        0.25
+      ],
+      "approach_ik_converged": true,
+      "approach_ik_error_m": 9.22491001914335e-05,
+      "elbow_margin_grasp_rad": 1.2291072605742148,
+      "jaw_cube_contact_count": 10,
+      "left_jaw_contact": true,
+      "right_jaw_contact": true,
+      "opposite_face_contact": true,
+      "contact_normal_alignment": -1.0,
+      "jaw_table_collision": false,
+      "cube_movement_during_closure_m": 0.016946082030318284,
+      "cube_pos_at_grasp": [
+        0.3284269908684795,
+        0.021958587465743407,
+        0.2348945891165837
+      ],
+      "lift_ik_converged": false,
+      "lift_ik_error_m": 0.01800251987241216,
+      "cube_pos_at_lift": null,
+      "lift_achieved_m": null,
+      "vertical_drift_over_hold_m": null,
+      "hold_drift_ok": null,
+      "min_elbow_margin_hold_rad": null,
+      "dropped_after_release": null,
+      "trial_success": false,
+      "notes": [
+        "lift-ik-did-not-converge"
+      ],
+      "base_pos": [
+        0.02,
+        -0.04,
+        0.0
+      ],
+      "cube_rel_to_base": [
+        0.301,
+        0.06,
+        0.25
+      ]
+    },
+    {
+      "cube_pos": [
+        0.321,
+        0.02,
+        0.25
+      ],
+      "approach_ik_converged": true,
+      "approach_ik_error_m": 9.293663362691888e-05,
+      "elbow_margin_grasp_rad": 1.3080727463891013,
+      "jaw_cube_contact_count": 6,
+      "left_jaw_contact": true,
+      "right_jaw_contact": true,
+      "opposite_face_contact": true,
+      "contact_normal_alignment": 0.9998939167198226,
+      "jaw_table_collision": false,
+      "cube_movement_during_closure_m": 0.015602986489164458,
+      "cube_pos_at_grasp": [
+        0.3247597603294508,
+        0.021089567884295498,
+        0.23489601935012996
+      ],
+      "lift_ik_converged": false,
+      "lift_ik_error_m": 0.018002558671700315,
+      "cube_pos_at_lift": null,
+      "lift_achieved_m": null,
+      "vertical_drift_over_hold_m": null,
+      "hold_drift_ok": null,
+      "min_elbow_margin_hold_rad": null,
+      "dropped_after_release": null,
+      "trial_success": false,
+      "notes": [
+        "lift-ik-did-not-converge"
+      ],
+      "base_pos": [
+        0.02,
+        0.0,
+        0.0
+      ],
+      "cube_rel_to_base": [
+        0.301,
+        0.02,
+        0.25
+      ]
+    },
+    {
+      "cube_pos": [
+        0.321,
+        0.02,
+        0.25
+      ],
+      "approach_ik_converged": true,
+      "approach_ik_error_m": 9.291255890515e-05,
+      "elbow_margin_grasp_rad": 1.3080728716748489,
+      "jaw_cube_contact_count": 10,
+      "left_jaw_contact": true,
+      "right_jaw_contact": true,
+      "opposite_face_contact": true,
+      "contact_normal_alignment": -1.0,
+      "jaw_table_collision": false,
+      "cube_movement_during_closure_m": 0.015468623680474993,
+      "cube_pos_at_grasp": [
+        0.3235785817371214,
+        0.022103986999504735,
+        0.23489362804975825
+      ],
+      "lift_ik_converged": false,
+      "lift_ik_error_m": 0.018002593131484345,
+      "cube_pos_at_lift": null,
+      "lift_achieved_m": null,
+      "vertical_drift_over_hold_m": null,
+      "hold_drift_ok": null,
+      "min_elbow_margin_hold_rad": null,
+      "dropped_after_release": null,
+      "trial_success": false,
+      "notes": [
+        "lift-ik-did-not-converge"
+      ],
+      "base_pos": [
+        0.02,
+        0.04,
+        0.0
+      ],
+      "cube_rel_to_base": [
+        0.301,
+        -0.02,
+        0.25
+      ]
+    },
+    {
+      "cube_pos": [
+        0.321,
+        0.02,
+        0.25
+      ],
+      "approach_ik_converged": true,
+      "approach_ik_error_m": 7.683407698548137e-05,
+      "elbow_margin_grasp_rad": 1.6372071088899225,
+      "jaw_cube_contact_count": 0,
+      "left_jaw_contact": false,
+      "right_jaw_contact": false,
+      "opposite_face_contact": false,
+      "contact_normal_alignment": null,
+      "jaw_table_collision": false,
+      "cube_movement_during_closure_m": 0.015291651162753002,
+      "cube_pos_at_grasp": [
+        0.3214300144943573,
+        0.022324953543813694,
+        0.23489224457978367
+      ],
+      "lift_ik_converged": true,
+      "lift_ik_error_m": 9.956961174921135e-05,
+      "cube_pos_at_lift": [
+        0.321430014488165,
+        0.022324953540701346,
+        0.23489224457978367
+      ],
+      "lift_achieved_m": -0.015107755420216334,
+      "vertical_drift_over_hold_m": 0.0,
+      "hold_drift_ok": true,
+      "min_elbow_margin_hold_rad": 0.9305789502183829,
+      "dropped_after_release": false,
+      "trial_success": false,
+      "notes": [
+        "no-opposite-face-contact",
+        "no-opposite-face-contact",
+        "lift-insufficient",
+        "not-dropped"
+      ],
+      "base_pos": [
+        0.06,
+        -0.04,
+        0.0
+      ],
+      "cube_rel_to_base": [
+        0.261,
+        0.06,
+        0.25
+      ]
+    },
+    {
+      "cube_pos": [
+        0.321,
+        0.02,
+        0.25
+      ],
+      "approach_ik_converged": true,
+      "approach_ik_error_m": 9.809529861073342e-05,
+      "elbow_margin_grasp_rad": 1.687255750154012,
+      "jaw_cube_contact_count": 0,
+      "left_jaw_contact": false,
+      "right_jaw_contact": false,
+      "opposite_face_contact": false,
+      "contact_normal_alignment": null,
+      "jaw_table_collision": false,
+      "cube_movement_during_closure_m": 0.015209853734857705,
+      "cube_pos_at_grasp": [
+        0.31936372414582964,
+        0.020646512279656824,
+        0.23489224457978364
+      ],
+      "lift_ik_converged": true,
+      "lift_ik_error_m": 9.956961175701077e-05,
+      "cube_pos_at_lift": [
+        0.31936372414182446,
+        0.020646512274023764,
+        0.23489224457978364
+      ],
+      "lift_achieved_m": -0.015107755420216362,
+      "vertical_drift_over_hold_m": 0.0,
+      "hold_drift_ok": true,
+      "min_elbow_margin_hold_rad": 0.9328023328617813,
+      "dropped_after_release": false,
+      "trial_success": false,
+      "notes": [
+        "no-opposite-face-contact",
+        "no-opposite-face-contact",
+        "lift-insufficient",
+        "not-dropped"
+      ],
+      "base_pos": [
+        0.06,
+        0.0,
+        0.0
+      ],
+      "cube_rel_to_base": [
+        0.261,
+        0.02,
+        0.25
+      ]
+    },
+    {
+      "cube_pos": [
+        0.321,
+        0.02,
+        0.25
+      ],
+      "approach_ik_converged": true,
+      "approach_ik_error_m": 9.828165744466445e-05,
+      "elbow_margin_grasp_rad": 1.6872574152978568,
+      "jaw_cube_contact_count": 0,
+      "left_jaw_contact": false,
+      "right_jaw_contact": false,
+      "opposite_face_contact": false,
+      "contact_normal_alignment": null,
+      "jaw_table_collision": false,
+      "cube_movement_during_closure_m": 0.015150500522412156,
+      "cube_pos_at_grasp": [
+        0.31986282795777404,
+        0.020015231182311417,
+        0.23489224457978367
+      ],
+      "lift_ik_converged": true,
+      "lift_ik_error_m": 9.95506898736347e-05,
+      "cube_pos_at_lift": [
+        0.3198628279554585,
+        0.020015231176245856,
+        0.23489224457978367
+      ],
+      "lift_achieved_m": -0.015107755420216334,
+      "vertical_drift_over_hold_m": 0.0,
+      "hold_drift_ok": true,
+      "min_elbow_margin_hold_rad": 0.9320106780465416,
+      "dropped_after_release": false,
+      "trial_success": false,
+      "notes": [
+        "no-opposite-face-contact",
+        "no-opposite-face-contact",
+        "lift-insufficient",
+        "not-dropped"
+      ],
+      "base_pos": [
+        0.06,
+        0.04,
+        0.0
+      ],
+      "cube_rel_to_base": [
+        0.261,
+        -0.02,
+        0.25
+      ]
+    },
+    {
+      "cube_pos": [
+        0.321,
+        0.02,
+        0.25
+      ],
+      "approach_ik_converged": true,
+      "approach_ik_error_m": 7.129372971675948e-05,
+      "elbow_margin_grasp_rad": 1.4681479630902523,
+      "jaw_cube_contact_count": 0,
+      "left_jaw_contact": false,
+      "right_jaw_contact": false,
+      "opposite_face_contact": false,
+      "contact_normal_alignment": null,
+      "jaw_table_collision": false,
+      "cube_movement_during_closure_m": 0.015626248292460385,
+      "cube_pos_at_grasp": [
+        0.3170565718544057,
+        0.019379728832622463,
+        0.23489224457978367
+      ],
+      "lift_ik_converged": true,
+      "lift_ik_error_m": 9.95696117657462e-05,
+      "cube_pos_at_lift": [
+        0.31705657184819847,
+        0.01937972883517269,
+        0.23489224457978367
+      ],
+      "lift_achieved_m": -0.015107755420216334,
+      "vertical_drift_over_hold_m": 0.0,
+      "hold_drift_ok": true,
+      "min_elbow_margin_hold_rad": 0.9292170263934593,
+      "dropped_after_release": false,
+      "trial_success": false,
+      "notes": [
+        "no-opposite-face-contact",
+        "no-opposite-face-contact",
+        "lift-insufficient",
+        "not-dropped"
+      ],
+      "base_pos": [
+        0.1,
+        -0.04,
+        0.0
+      ],
+      "cube_rel_to_base": [
+        0.221,
+        0.06,
+        0.25
+      ]
+    },
+    {
+      "cube_pos": [
+        0.321,
+        0.02,
+        0.25
+      ],
+      "approach_ik_converged": true,
+      "approach_ik_error_m": 9.049984804874287e-05,
+      "elbow_margin_grasp_rad": 1.4168057117666555,
+      "jaw_cube_contact_count": 0,
+      "left_jaw_contact": false,
+      "right_jaw_contact": false,
+      "opposite_face_contact": false,
+      "contact_normal_alignment": null,
+      "jaw_table_collision": false,
+      "cube_movement_during_closure_m": 0.0152569338564992,
+      "cube_pos_at_grasp": [
+        0.32305020876874446,
+        0.019428684965121644,
+        0.23489224457978364
+      ],
+      "lift_ik_converged": true,
+      "lift_ik_error_m": 9.956961176581678e-05,
+      "cube_pos_at_lift": [
+        0.3230502087638164,
+        0.019428684960501763,
+        0.23489224457978364
+      ],
+      "lift_achieved_m": -0.015107755420216362,
+      "vertical_drift_over_hold_m": 0.0,
+      "hold_drift_ok": true,
+      "min_elbow_margin_hold_rad": 0.9318244852689382,
+      "dropped_after_release": false,
+      "trial_success": false,
+      "notes": [
+        "no-opposite-face-contact",
+        "no-opposite-face-contact",
+        "lift-insufficient",
+        "not-dropped"
+      ],
+      "base_pos": [
+        0.1,
+        0.0,
+        0.0
+      ],
+      "cube_rel_to_base": [
+        0.221,
+        0.02,
+        0.25
+      ]
+    },
+    {
+      "cube_pos": [
+        0.321,
+        0.02,
+        0.25
+      ],
+      "approach_ik_converged": true,
+      "approach_ik_error_m": 9.05368319437144e-05,
+      "elbow_margin_grasp_rad": 1.4168062802266568,
+      "jaw_cube_contact_count": 0,
+      "left_jaw_contact": false,
+      "right_jaw_contact": false,
+      "opposite_face_contact": false,
+      "contact_normal_alignment": null,
+      "jaw_table_collision": false,
+      "cube_movement_during_closure_m": 0.015274253955048915,
+      "cube_pos_at_grasp": [
+        0.3231129045544982,
+        0.020770840054637134,
+        0.2348922445797837
+      ],
+      "lift_ik_converged": true,
+      "lift_ik_error_m": 9.955068988915883e-05,
+      "cube_pos_at_lift": [
+        0.3231129045488958,
+        0.020770840051968834,
+        0.2348922445797837
+      ],
+      "lift_achieved_m": -0.015107755420216307,
+      "vertical_drift_over_hold_m": 0.0,
+      "hold_drift_ok": true,
+      "min_elbow_margin_hold_rad": 0.9326607430447145,
+      "dropped_after_release": false,
+      "trial_success": false,
+      "notes": [
+        "no-opposite-face-contact",
+        "no-opposite-face-contact",
+        "lift-insufficient",
+        "not-dropped"
+      ],
+      "base_pos": [
+        0.1,
+        0.04,
+        0.0
+      ],
+      "cube_rel_to_base": [
+        0.221,
+        -0.02,
+        0.25
+      ]
+    }
+  ],
+  "text_heatmap": "Base-placement success heatmap (coarse sweep):\n  rows = base_x, cols = base_y  (S=success, .=fail)\n  C = grasp contact but no lift   L = lift IK converges but no contact\n       y=-0.04  y=+0.00  y=+0.04\n  x=-0.10    .\n  x=-0.06    .\n  x=-0.02    .\n  x=+0.00    C\n  x=+0.02    C\n  x=+0.06    L\n  x=+0.10    L",
+  "best_candidate": {
+    "base_pos": [
+      0.02,
+      0.04,
+      0.0
+    ],
+    "cube_rel_to_base": [
+      0.301,
+      -0.02,
+      0.25
+    ],
+    "scene_file": "C:\\Users\\LENOVO\\Desktop\\Code_red/robots/so101/parallel_jaw_scene_workcell_best.xml",
+    "single_trial_success": false
+  },
+  "confirmation_trials": [
+    {
+      "cube_pos": [
+        0.32345743336743377,
+        0.013840111089990493,
+        0.25
+      ],
+      "approach_ik_converged": true,
+      "approach_ik_error_m": 8.742985032212369e-05,
+      "elbow_margin_grasp_rad": 1.2699523662945287,
+      "jaw_cube_contact_count": 6,
+      "left_jaw_contact": true,
+      "right_jaw_contact": true,
+      "opposite_face_contact": true,
+      "contact_normal_alignment": 0.9997314989343856,
+      "jaw_table_collision": false,
+      "cube_movement_during_closure_m": 0.015407304794249746,
+      "cube_pos_at_grasp": [
+        0.32619349413470283,
+        0.01513749459365319,
+        0.23489318668463974
+      ],
+      "lift_ik_converged": false,
+      "lift_ik_error_m": 0.018002580788008104,
+      "cube_pos_at_lift": null,
+      "lift_achieved_m": null,
+      "vertical_drift_over_hold_m": null,
+      "hold_drift_ok": null,
+      "min_elbow_margin_hold_rad": null,
+      "dropped_after_release": null,
+      "trial_success": false,
+      "notes": [
+        "lift-ik-did-not-converge"
+      ],
+      "trial": 0,
+      "seed": 1000,
+      "cube_offset": [
+        0.002457433367433752,
+        -0.006159888910009508,
+        0.0
+      ]
+    },
+    {
+      "cube_pos": [
+        0.3178997148727809,
+        0.016241017049720093,
+        0.25
+      ],
+      "approach_ik_converged": true,
+      "approach_ik_error_m": 8.436033906215272e-05,
+      "elbow_margin_grasp_rad": 1.3415911081576395,
+      "jaw_cube_contact_count": 10,
+      "left_jaw_contact": true,
+      "right_jaw_contact": true,
+      "opposite_face_contact": true,
+      "contact_normal_alignment": -1.0,
+      "jaw_table_collision": false,
+      "cube_movement_during_closure_m": 0.015795999543243455,
+      "cube_pos_at_grasp": [
+        0.32222937476688185,
+        0.017844483777385938,
+        0.23489382440109907
+      ],
+      "lift_ik_converged": false,
+      "lift_ik_error_m": 0.018002601701134015,
+      "cube_pos_at_lift": null,
+      "lift_achieved_m": null,
+      "vertical_drift_over_hold_m": null,
+      "hold_drift_ok": null,
+      "min_elbow_margin_hold_rad": null,
+      "dropped_after_release": null,
+      "trial_success": false,
+      "notes": [
+        "lift-ik-did-not-converge"
+      ],
+      "trial": 1,
+      "seed": 1001,
+      "cube_offset": [
+        -0.003100285127219113,
+        -0.003758982950279908,
+        0.0
+      ]
+    },
+    {
+      "cube_pos": [
+        0.3150638126185899,
+        0.01937849892467695,
+        0.25
+      ],
+      "approach_ik_converged": true,
+      "approach_ik_error_m": 9.921148824023527e-05,
+      "elbow_margin_grasp_rad": 1.377648395860228,
+      "jaw_cube_contact_count": 6,
+      "left_jaw_contact": true,
+      "right_jaw_contact": true,
+      "opposite_face_contact": true,
+      "contact_normal_alignment": 0.9998301858914892,
+      "jaw_table_collision": false,
+      "cube_movement_during_closure_m": 0.01819908836931905,
+      "cube_pos_at_grasp": [
+        0.325080458016498,
+        0.021010362631437286,
+        0.23489335731244665
+      ],
+      "lift_ik_converged": false,
+      "lift_ik_error_m": 0.01800258167830673,
+      "cube_pos_at_lift": null,
+      "lift_achieved_m": null,
+      "vertical_drift_over_hold_m": null,
+      "hold_drift_ok": null,
+      "min_elbow_margin_hold_rad": null,
+      "dropped_after_release": null,
+      "trial_success": false,
+      "notes": [
+        "lift-ik-did-not-converge"
+      ],
+      "trial": 2,
+      "seed": 1002,
+      "cube_offset": [
+        -0.005936187381410081,
+        -0.0006215010753230499,
+        0.0
+      ]
+    },
+    {
+      "cube_pos": [
+        0.32256489276943956,
+        0.018974940621759022,
+        0.25
+      ],
+      "approach_ik_converged": true,
+      "approach_ik_error_m": 9.097674234933277e-05,
+      "elbow_margin_grasp_rad": 1.2874063756198695,
+      "jaw_cube_contact_count": 6,
+      "left_jaw_contact": true,
+      "right_jaw_contact": true,
+      "opposite_face_contact": true,
+      "contact_normal_alignment": 0.9999105795769301,
+      "jaw_table_collision": false,
+      "cube_movement_during_closure_m": 0.015280956457417451,
+      "cube_pos_at_grasp": [
+        0.3241678612002933,
+        0.020628575375523307,
+        0.2348935902821247
+      ],
+      "lift_ik_converged": false,
+      "lift_ik_error_m": 0.018002592092481676,
+      "cube_pos_at_lift": null,
+      "lift_achieved_m": null,
+      "vertical_drift_over_hold_m": null,
+      "hold_drift_ok": null,
+      "min_elbow_margin_hold_rad": null,
+      "dropped_after_release": null,
+      "trial_success": false,
+      "notes": [
+        "lift-ik-did-not-converge"
+      ],
+      "trial": 3,
+      "seed": 1003,
+      "cube_offset": [
+        0.001564892769439533,
+        -0.0010250593782409785,
+        0.0
+      ]
+    },
+    {
+      "cube_pos": [
+        0.31362322621577854,
+        0.02570393376141184,
+        0.25
+      ],
+      "approach_ik_converged": true,
+      "approach_ik_error_m": 7.922802907759037e-05,
+      "elbow_margin_grasp_rad": 1.3982477704199523,
+      "jaw_cube_contact_count": 3,
+      "left_jaw_contact": true,
+      "right_jaw_contact": false,
+      "opposite_face_contact": false,
+      "contact_normal_alignment": -1.0,
+      "jaw_table_collision": false,
+      "cube_movement_during_closure_m": 0.02246163763077579,
+      "cube_pos_at_grasp": [
+        0.31941869246352167,
+        0.041480731560082515,
+        0.23509931587988614
+      ],
+      "lift_ik_converged": true,
+      "lift_ik_error_m": 9.801949057048081e-05,
+      "cube_pos_at_lift": [
+        0.3193453378780471,
+        0.041564230538934384,
+        0.23481472946946838
+      ],
+      "lift_achieved_m": -0.01518527053053162,
+      "vertical_drift_over_hold_m": 6.56333799927411e-05,
+      "hold_drift_ok": true,
+      "min_elbow_margin_hold_rad": 1.1570462900374534,
+      "dropped_after_release": false,
+      "trial_success": false,
+      "notes": [
+        "no-opposite-face-contact",
+        "no-opposite-face-contact",
+        "lift-insufficient",
+        "not-dropped"
+      ],
+      "trial": 4,
+      "seed": 1004,
+      "cube_offset": [
+        -0.00737677378422147,
+        0.005703933761411841,
+        0.0
+      ]
+    },
+    {
+      "cube_pos": [
+        0.32354743089452226,
+        0.013132821095723148,
+        0.25
+      ],
+      "approach_ik_converged": true,
+      "approach_ik_error_m": 8.947106199838673e-05,
+      "elbow_margin_grasp_rad": 1.2678865263844048,
+      "jaw_cube_contact_count": 6,
+      "left_jaw_contact": true,
+      "right_jaw_contact": true,
+      "opposite_face_contact": true,
+      "contact_normal_alignment": 0.9997589697077068,
+      "jaw_table_collision": false,
+      "cube_movement_during_closure_m": 0.015301216727307358,
+      "cube_pos_at_grasp": [
+        0.3258142459599265,
+        0.014013357563789778,
+        0.23489326513360045
+      ],
+      "lift_ik_converged": false,
+      "lift_ik_error_m": 0.018002583729601177,
+      "cube_pos_at_lift": null,
+      "lift_achieved_m": null,
+      "vertical_drift_over_hold_m": null,
+      "hold_drift_ok": null,
+      "min_elbow_margin_hold_rad": null,
+      "dropped_after_release": null,
+      "trial_success": false,
+      "notes": [
+        "lift-ik-did-not-converge"
+      ],
+      "trial": 5,
+      "seed": 1005,
+      "cube_offset": [
+        0.002547430894522258,
+        -0.006867178904276854,
+        0.0
+      ]
+    },
+    {
+      "cube_pos": [
+        0.32489003779516645,
+        0.015622789358807001,
+        0.25
+      ],
+      "approach_ik_converged": true,
+      "approach_ik_error_m": 8.381475294800567e-05,
+      "elbow_margin_grasp_rad": 1.2532534557673598,
+      "jaw_cube_contact_count": 6,
+      "left_jaw_contact": true,
+      "right_jaw_contact": true,
+      "opposite_face_contact": true,
+      "contact_normal_alignment": 0.9997090465693189,
+      "jaw_table_collision": false,
+      "cube_movement_during_closure_m": 0.01517593332773625,
+      "cube_pos_at_grasp": [
+        0.3262260819919981,
+        0.016177390453554524,
+        0.23489316856856762
+      ],
+      "lift_ik_converged": false,
+      "lift_ik_error_m": 0.018002582204985098,
+      "cube_pos_at_lift": null,
+      "lift_achieved_m": null,
+      "vertical_drift_over_hold_m": null,
+      "hold_drift_ok": null,
+      "min_elbow_margin_hold_rad": null,
+      "dropped_after_release": null,
+      "trial_success": false,
+      "notes": [
+        "lift-ik-did-not-converge"
+      ],
+      "trial": 6,
+      "seed": 1006,
+      "cube_offset": [
+        0.0038900377951664247,
+        -0.004377210641192999,
+        0.0
+      ]
+    },
+    {
+      "cube_pos": [
+        0.3217719984040736,
+        0.024755540744839218,
+        0.25
+      ],
+      "approach_ik_converged": true,
+      "approach_ik_error_m": 9.8162259777139e-05,
+      "elbow_margin_grasp_rad": 1.3025326698364552,
+      "jaw_cube_contact_count": 10,
+      "left_jaw_contact": true,
+      "right_jaw_contact": true,
+      "opposite_face_contact": true,
+      "contact_normal_alignment": -1.0000000000000002,
+      "jaw_table_collision": false,
+      "cube_movement_during_closure_m": 0.01517075128627858,
+      "cube_pos_at_grasp": [
+        0.32282579607211936,
+        0.025676575942561505,
+        0.23489394494815072
+      ],
+      "lift_ik_converged": false,
+      "lift_ik_error_m": 0.01800260616912897,
+      "cube_pos_at_lift": null,
+      "lift_achieved_m": null,
+      "vertical_drift_over_hold_m": null,
+      "hold_drift_ok": null,
+      "min_elbow_margin_hold_rad": null,
+      "dropped_after_release": null,
+      "trial_success": false,
+      "notes": [
+        "lift-ik-did-not-converge"
+      ],
+      "trial": 7,
+      "seed": 1007,
+      "cube_offset": [
+        0.0007719984040735848,
+        0.004755540744839219,
+        0.0
+      ]
+    },
+    {
+      "cube_pos": [
+        0.3228240405214502,
+        0.026875832167764648,
+        0.25
+      ],
+      "approach_ik_converged": true,
+      "approach_ik_error_m": 8.749636895244388e-05,
+      "elbow_margin_grasp_rad": 1.2905667980152817,
+      "jaw_cube_contact_count": 6,
+      "left_jaw_contact": true,
+      "right_jaw_contact": true,
+      "opposite_face_contact": true,
+      "contact_normal_alignment": 0.9999482623468146,
+      "jaw_table_collision": false,
+      "cube_movement_during_closure_m": 0.015172407053297102,
+      "cube_pos_at_grasp": [
+        0.32333876857511484,
+        0.028194940186992118,
+        0.23489381104132084
+      ],
+      "lift_ik_converged": false,
+      "lift_ik_error_m": 0.0180026024924337,
+      "cube_pos_at_lift": null,
+      "lift_achieved_m": null,
+      "vertical_drift_over_hold_m": null,
+      "hold_drift_ok": null,
+      "min_elbow_margin_hold_rad": null,
+      "dropped_after_release": null,
+      "trial_success": false,
+      "notes": [
+        "lift-ik-did-not-converge"
+      ],
+      "trial": 8,
+      "seed": 1008,
+      "cube_offset": [
+        0.0018240405214502015,
+        0.006875832167764648,
+        0.0
+      ]
+    },
+    {
+      "cube_pos": [
+        0.3228380844730302,
+        0.014633194003894519,
+        0.25
+      ],
+      "approach_ik_converged": true,
+      "approach_ik_error_m": 9.968418255527145e-05,
+      "elbow_margin_grasp_rad": 1.2791596495594408,
+      "jaw_cube_contact_count": 6,
+      "left_jaw_contact": true,
+      "right_jaw_contact": true,
+      "opposite_face_contact": true,
+      "contact_normal_alignment": 0.99993004115239,
+      "jaw_table_collision": false,
+      "cube_movement_during_closure_m": 0.015157562102524625,
+      "cube_pos_at_grasp": [
+        0.32321402819101974,
+        0.015820346430948633,
+        0.2348936760153989
+      ],
+      "lift_ik_converged": false,
+      "lift_ik_error_m": 0.018002598983954624,
+      "cube_pos_at_lift": null,
+      "lift_achieved_m": null,
+      "vertical_drift_over_hold_m": null,
+      "hold_drift_ok": null,
+      "min_elbow_margin_hold_rad": null,
+      "dropped_after_release": null,
+      "trial_success": false,
+      "notes": [
+        "lift-ik-did-not-converge"
+      ],
+      "trial": 9,
+      "seed": 1009,
+      "cube_offset": [
+        0.0018380844730301656,
+        -0.005366805996105482,
+        0.0
+      ]
+    },
+    {
+      "cube_pos": [
+        0.3193081037778753,
+        0.014809479551212434,
+        0.25
+      ],
+      "approach_ik_converged": true,
+      "approach_ik_error_m": 7.956749314527876e-05,
+      "elbow_margin_grasp_rad": 1.323071714798139,
+      "jaw_cube_contact_count": 10,
+      "left_jaw_contact": true,
+      "right_jaw_contact": true,
+      "opposite_face_contact": true,
+      "contact_normal_alignment": -0.9999999999999999,
+      "jaw_table_collision": false,
+      "cube_movement_during_closure_m": 0.015516874571799103,
+      "cube_pos_at_grasp": [
+        0.32247373600097623,
+        0.016407762298104582,
+        0.23489378732554062
+      ],
+      "lift_ik_converged": false,
+      "lift_ik_error_m": 0.01800260068086353,
+      "cube_pos_at_lift": null,
+      "lift_achieved_m": null,
+      "vertical_drift_over_hold_m": null,
+      "hold_drift_ok": null,
+      "min_elbow_margin_hold_rad": null,
+      "dropped_after_release": null,
+      "trial_success": false,
+      "notes": [
+        "lift-ik-did-not-converge"
+      ],
+      "trial": 10,
+      "seed": 1010,
+      "cube_offset": [
+        -0.0016918962221247483,
+        -0.005190520448787567,
+        0.0
+      ]
+    },
+    {
+      "cube_pos": [
+        0.3234908938612896,
+        0.018171849383417423,
+        0.25
+      ],
+      "approach_ik_converged": true,
+      "approach_ik_error_m": 8.284815247045327e-05,
+      "elbow_margin_grasp_rad": 1.2745531396911998,
+      "jaw_cube_contact_count": 6,
+      "left_jaw_contact": true,
+      "right_jaw_contact": true,
+      "opposite_face_contact": true,
+      "contact_normal_alignment": 0.9998159078053246,
+      "jaw_table_collision": false,
+      "cube_movement_during_closure_m": 0.015274242510583541,
+      "cube_pos_at_grasp": [
+        0.32551028238175894,
+        0.019178787801097153,
+        0.23489335810649783
+      ],
+      "lift_ik_converged": false,
+      "lift_ik_error_m": 0.018002584237399887,
+      "cube_pos_at_lift": null,
+      "lift_achieved_m": null,
+      "vertical_drift_over_hold_m": null,
+      "hold_drift_ok": null,
+      "min_elbow_margin_hold_rad": null,
+      "dropped_after_release": null,
+      "trial_success": false,
+      "notes": [
+        "lift-ik-did-not-converge"
+      ],
+      "trial": 11,
+      "seed": 1011,
+      "cube_offset": [
+        0.0024908938612895944,
+        -0.0018281506165825764,
+        0.0
+      ]
+    },
+    {
+      "cube_pos": [
+        0.3134276696515399,
+        0.02468474115090606,
+        0.25
+      ],
+      "approach_ik_converged": true,
+      "approach_ik_error_m": 7.804733163974464e-05,
+      "elbow_margin_grasp_rad": 1.3997293249842113,
+      "jaw_cube_contact_count": 4,
+      "left_jaw_contact": true,
+      "right_jaw_contact": false,
+      "opposite_face_contact": false,
+      "contact_normal_alignment": -1.0,
+      "jaw_table_collision": false,
+      "cube_movement_during_closure_m": 0.024127632537454927,
+      "cube_pos_at_grasp": [
+        0.3197788664628867,
+        0.04299768038787988,
+        0.23563193793760284
+      ],
+      "lift_ik_converged": true,
+      "lift_ik_error_m": 8.480370888560357e-05,
+      "cube_pos_at_lift": [
+        0.31993748886065165,
+        0.042545361061098,
+        0.23560777238958136
+      ],
+      "lift_achieved_m": -0.01439222761041864,
+      "vertical_drift_over_hold_m": -0.0011567910887666233,
+      "hold_drift_ok": true,
+      "min_elbow_margin_hold_rad": 1.1537544091817062,
+      "dropped_after_release": false,
+      "trial_success": false,
+      "notes": [
+        "no-opposite-face-contact",
+        "no-opposite-face-contact",
+        "lift-insufficient",
+        "not-dropped"
+      ],
+      "trial": 12,
+      "seed": 1012,
+      "cube_offset": [
+        -0.007572330348460131,
+        0.004684741150906063,
+        0.0
+      ]
+    },
+    {
+      "cube_pos": [
+        0.3219126174761094,
+        0.012882733814864846,
+        0.25
+      ],
+      "approach_ik_converged": true,
+      "approach_ik_error_m": 9.031341410521563e-05,
+      "elbow_margin_grasp_rad": 1.2885987980932971,
+      "jaw_cube_contact_count": 10,
+      "left_jaw_contact": true,
+      "right_jaw_contact": true,
+      "opposite_face_contact": true,
+      "contact_normal_alignment": -1.0000000000000002,
+      "jaw_table_collision": false,
+      "cube_movement_during_closure_m": 0.015283577404936922,
+      "cube_pos_at_grasp": [
+        0.32364488186093093,
+        0.014426466357333823,
+        0.2348935812241584
+      ],
+      "lift_ik_converged": false,
+      "lift_ik_error_m": 0.01800259328320609,
+      "cube_pos_at_lift": null,
+      "lift_achieved_m": null,
+      "vertical_drift_over_hold_m": null,
+      "hold_drift_ok": null,
+      "min_elbow_margin_hold_rad": null,
+      "dropped_after_release": null,
+      "trial_success": false,
+      "notes": [
+        "lift-ik-did-not-converge"
+      ],
+      "trial": 13,
+      "seed": 1013,
+      "cube_offset": [
+        0.0009126174761093734,
+        -0.007117266185135154,
+        0.0
+      ]
+    },
+    {
+      "cube_pos": [
+        0.3167087907980577,
+        0.023235396393841645,
+        0.25
+      ],
+      "approach_ik_converged": true,
+      "approach_ik_error_m": 8.825841545366211e-05,
+      "elbow_margin_grasp_rad": 1.3619447821970239,
+      "jaw_cube_contact_count": 6,
+      "left_jaw_contact": true,
+      "right_jaw_contact": true,
+      "opposite_face_contact": true,
+      "contact_normal_alignment": 0.999529032975688,
+      "jaw_table_collision": false,
+      "cube_movement_during_closure_m": 0.01926067040466852,
+      "cube_pos_at_grasp": [
+        0.3286140110739281,
+        0.024242036072296153,
+        0.23489285496269932
+      ],
+      "lift_ik_converged": false,
+      "lift_ik_error_m": 0.01800257767123641,
+      "cube_pos_at_lift": null,
+      "lift_achieved_m": null,
+      "vertical_drift_over_hold_m": null,
+      "hold_drift_ok": null,
+      "min_elbow_margin_hold_rad": null,
+      "dropped_after_release": null,
+      "trial_success": false,
+      "notes": [
+        "lift-ik-did-not-converge"
+      ],
+      "trial": 14,
+      "seed": 1014,
+      "cube_offset": [
+        -0.004291209201942333,
+        0.0032353963938416466,
+        0.0
+      ]
+    },
+    {
+      "cube_pos": [
+        0.32304018349233365,
+        0.014230024254057273,
+        0.25
+      ],
+      "approach_ik_converged": true,
+      "approach_ik_error_m": 8.201382694186313e-05,
+      "elbow_margin_grasp_rad": 1.2757740531848731,
+      "jaw_cube_contact_count": 6,
+      "left_jaw_contact": true,
+      "right_jaw_contact": true,
+      "opposite_face_contact": true,
+      "contact_normal_alignment": 0.9998968275532899,
+      "jaw_table_collision": false,
+      "cube_movement_during_closure_m": 0.015185875216162253,
+      "cube_pos_at_grasp": [
+        0.32402027226205854,
+        0.015432524729846098,
+        0.23489357008787193
+      ],
+      "lift_ik_converged": false,
+      "lift_ik_error_m": 0.018002592642510733,
+      "cube_pos_at_lift": null,
+      "lift_achieved_m": null,
+      "vertical_drift_over_hold_m": null,
+      "hold_drift_ok": null,
+      "min_elbow_margin_hold_rad": null,
+      "dropped_after_release": null,
+      "trial_success": false,
+      "notes": [
+        "lift-ik-did-not-converge"
+      ],
+      "trial": 15,
+      "seed": 1015,
+      "cube_offset": [
+        0.0020401834923336713,
+        -0.005769975745942729,
+        0.0
+      ]
+    },
+    {
+      "cube_pos": [
+        0.32641817636758647,
+        0.023315035180970528,
+        0.25
+      ],
+      "approach_ik_converged": true,
+      "approach_ik_error_m": 9.562894474977884e-05,
+      "elbow_margin_grasp_rad": 1.2408378677459662,
+      "jaw_cube_contact_count": 6,
+      "left_jaw_contact": true,
+      "right_jaw_contact": true,
+      "opposite_face_contact": true,
+      "contact_normal_alignment": 0.9997410127457105,
+      "jaw_table_collision": false,
+      "cube_movement_during_closure_m": 0.015137549291970245,
+      "cube_pos_at_grasp": [
+        0.32656843583876366,
+        0.024267976135297863,
+        0.23489322257409886
+      ],
+      "lift_ik_converged": false,
+      "lift_ik_error_m": 0.01800258240957001,
+      "cube_pos_at_lift": null,
+      "lift_achieved_m": null,
+      "vertical_drift_over_hold_m": null,
+      "hold_drift_ok": null,
+      "min_elbow_margin_hold_rad": null,
+      "dropped_after_release": null,
+      "trial_success": false,
+      "notes": [
+        "lift-ik-did-not-converge"
+      ],
+      "trial": 16,
+      "seed": 1016,
+      "cube_offset": [
+        0.005418176367586475,
+        0.0033150351809705277,
+        0.0
+      ]
+    },
+    {
+      "cube_pos": [
+        0.3148005678126199,
+        0.02672727775811963,
+        0.25
+      ],
+      "approach_ik_converged": true,
+      "approach_ik_error_m": 9.026894789285603e-05,
+      "elbow_margin_grasp_rad": 1.3859517345322696,
+      "jaw_cube_contact_count": 4,
+      "left_jaw_contact": true,
+      "right_jaw_contact": false,
+      "opposite_face_contact": false,
+      "contact_normal_alignment": -1.0000000000000002,
+      "jaw_table_collision": false,
+      "cube_movement_during_closure_m": 0.02364848823803082,
+      "cube_pos_at_grasp": [
+        0.32034665459638195,
+        0.04467693137869838,
+        0.23563678823408546
+      ],
+      "lift_ik_converged": true,
+      "lift_ik_error_m": 9.749453920564693e-05,
+      "cube_pos_at_lift": [
+        0.32045785682709954,
+        0.04452489115477928,
+        0.235407819652486
+      ],
+      "lift_achieved_m": -0.014592180347514,
+      "vertical_drift_over_hold_m": -0.0008522448417326023,
+      "hold_drift_ok": true,
+      "min_elbow_margin_hold_rad": 1.1581259846694574,
+      "dropped_after_release": false,
+      "trial_success": false,
+      "notes": [
+        "no-opposite-face-contact",
+        "no-opposite-face-contact",
+        "lift-insufficient",
+        "not-dropped"
+      ],
+      "trial": 17,
+      "seed": 1017,
+      "cube_offset": [
+        -0.006199432187380109,
+        0.00672727775811963,
+        0.0
+      ]
+    },
+    {
+      "cube_pos": [
+        0.3142954799004354,
+        0.027118442891503714,
+        0.25
+      ],
+      "approach_ik_converged": true,
+      "approach_ik_error_m": 8.486991060865497e-05,
+      "elbow_margin_grasp_rad": 1.3917281450508492,
+      "jaw_cube_contact_count": 4,
+      "left_jaw_contact": true,
+      "right_jaw_contact": false,
+      "opposite_face_contact": false,
+      "contact_normal_alignment": -1.0000000000000002,
+      "jaw_table_collision": false,
+      "cube_movement_during_closure_m": 0.023986672297854873,
+      "cube_pos_at_grasp": [
+        0.3197584182089436,
+        0.04548598922314078,
+        0.23557259570410263
+      ],
+      "lift_ik_converged": true,
+      "lift_ik_error_m": 9.762619988319352e-05,
+      "cube_pos_at_lift": [
+        0.31986745062725336,
+        0.045315532602874464,
+        0.2354094434952079
+      ],
+      "lift_achieved_m": -0.014590556504792102,
+      "vertical_drift_over_hold_m": -0.0008526165595558466,
+      "hold_drift_ok": true,
+      "min_elbow_margin_hold_rad": 1.1579972722064948,
+      "dropped_after_release": false,
+      "trial_success": false,
+      "notes": [
+        "no-opposite-face-contact",
+        "no-opposite-face-contact",
+        "lift-insufficient",
+        "not-dropped"
+      ],
+      "trial": 18,
+      "seed": 1018,
+      "cube_offset": [
+        -0.006704520099564609,
+        0.007118442891503714,
+        0.0
+      ]
+    },
+    {
+      "cube_pos": [
+        0.31818270900461126,
+        0.013882759913539223,
+        0.25
+      ],
+      "approach_ik_converged": true,
+      "approach_ik_error_m": 9.009977964440368e-05,
+      "elbow_margin_grasp_rad": 1.3356275940356772,
+      "jaw_cube_contact_count": 6,
+      "left_jaw_contact": true,
+      "right_jaw_contact": true,
+      "opposite_face_contact": true,
+      "contact_normal_alignment": 0.9999585917940241,
+      "jaw_table_collision": false,
+      "cube_movement_during_closure_m": 0.015558818197281705,
+      "cube_pos_at_grasp": [
+        0.3212279368168757,
+        0.016029269244076428,
+        0.23489384532843013
+      ],
+      "lift_ik_converged": false,
+      "lift_ik_error_m": 0.01800259860484239,
+      "cube_pos_at_lift": null,
+      "lift_achieved_m": null,
+      "vertical_drift_over_hold_m": null,
+      "hold_drift_ok": null,
+      "min_elbow_margin_hold_rad": null,
+      "dropped_after_release": null,
+      "trial_success": false,
+      "notes": [
+        "lift-ik-did-not-converge"
+      ],
+      "trial": 19,
+      "seed": 1019,
+      "cube_offset": [
+        -0.0028172909953887437,
+        -0.006117240086460777,
+        0.0
+      ]
+    }
+  ],
+  "confirmation_successes": 0,
+  "confirmation_total": 20,
+  "go_no_go": "NO-GO"
+}
