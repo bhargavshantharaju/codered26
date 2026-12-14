@@ -1,0 +1,371 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>EDGEGUARD Competition Rescue Demo</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="claude:search" content="A presentation and demo guide for EDGEGUARD, the CodeRed 2026 robotics manipulation system. It tells the competition-rescue story (SO-101 NO-GO, Franka Panda FEASIBLE), shows the key results (4/16 feasible configs, 20/20 grasp+lift trials at 100%, avg lift 234.6 mm), gives the exact commands to run the demo (run_demo.ps1), and supplies talking points and a demo flow for presenting the work.">
+<style>
+/* EDGEGUARD — presentation/demo guide
+   Layout: single scrolling page; hero opens, then metric cards, narrative,
+   command blocks, talking-point cards stacked vertically.
+   Color: industrial robotics — deep slate-blue accent, safety green/red,
+   neutral slate greys with a blue bias.
+   Type: Space Grotesk display, Inter body, JetBrains Mono for data/commands.
+   Layout concept: one readable column that stacks to a single narrow column on phone.
+*/
+:root {
+  --bg: #f4f6f9;
+  --fg: #0f172a;
+  --accent: #1e3a5f;
+  --accent-soft: #e8eef6;
+  --success: #059669;
+  --success-soft: #e7f4ee;
+  --critical: #b91c1c;
+  --critical-soft: #fbeaea;
+  --warn: #b45309;
+  --warn-soft: #fdf3e3;
+  --muted: #475569;
+  --line: #cbd5e1;
+  --code-bg: #eef2f7;
+  --code-fg: #1e3a5f;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0b1120;
+    --fg: #f1f5f9;
+    --accent: #60a5fa;
+    --accent-soft: #1c2a4a;
+    --success: #34d399;
+    --success-soft: #064e3b;
+    --critical: #f87171;
+    --critical-soft: #450a0a;
+    --warn: #fbbf24;
+    --warn-soft: #451a03;
+    --muted: #94a3b8;
+    --line: #334155;
+    --code-bg: #16213a;
+    --code-fg: #93c5fd;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0b1120;
+  --fg: #f1f5f9;
+  --accent: #60a5fa;
+  --accent-soft: #1c2a4a;
+  --success: #34d399;
+  --success-soft: #064e3b;
+  --critical: #f87171;
+  --critical-soft: #450a0a;
+  --warn: #fbbf24;
+  --warn-soft: #451a03;
+  --muted: #94a3b8;
+  --line: #334155;
+  --code-bg: #16213a;
+  --code-fg: #93c5fd;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html { padding-top: env(safe-area-inset-top, 0px); padding-bottom: env(safe-area-inset-bottom, 0px); }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--fg);
+  font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+  font-size: 1rem;
+  line-height: 1.6;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 2rem;
+  min-width: 0;
+}
+a { color: var(--accent); text-decoration: underline; text-underline-offset: 2px; }
+h1, h2, h3, h4 {
+  font-family: "Space Grotesk", Inter, sans-serif;
+  line-height: 1.25;
+  text-wrap: balance;
+}
+h2 { font-size: 1.75rem; margin: 2.5rem 0 1rem; letter-spacing: -0.01em; border-bottom: 2px solid var(--line); padding-bottom: 0.4rem; }
+h3 { font-size: 1.25rem; margin: 1.75rem 0 0.5rem; }
+p { margin: 0 0 1rem; }
+ul, ol { margin: 0.5rem 0 1rem 1.25rem; }
+li { margin: 0.25rem 0; }
+strong { color: var(--fg); }
+
+/* Hero */
+.hero {
+  border-radius: 16px;
+  padding: 2.5rem 2rem;
+  margin: 0 0 2.5rem;
+  background: var(--accent);
+  color: #ffffff;
+}
+.hero * { color: inherit; }
+.hero a { color: #93c5fd; }
+.hero h1 { font-size: 2rem; margin: 0 0 0.75rem; letter-spacing: -0.02em; }
+.hero .kicker {
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 0.85rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  opacity: 0.85;
+  margin: 0 0 0.5rem;
+  display: block;
+}
+.hero p { margin: 0; opacity: 0.95; font-size: 1.05rem; }
+
+/* Metric cards */
+.metrics { display: flex; flex-wrap: wrap; gap: 1rem; margin: 1rem 0 1.5rem; }
+.metric {
+  flex: 1 1 150px;
+  min-width: 0;
+  background: #ffffff;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 1.15rem 1rem;
+  border-top: 4px solid var(--accent);
+}
+.metric-success { border-top-color: var(--success); }
+.metric-neutral { border-top-color: var(--accent); }
+.metric .big {
+  font-family: "Space Grotesk", Inter, sans-serif;
+  font-size: 1.75rem;
+  font-weight: 700;
+  margin: 0 0 0.25rem;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+}
+.metric-neutral .big { color: var(--accent); }
+.metric-success .big { color: var(--success); }
+.metric .label { font-size: 0.8rem; color: var(--muted); letter-spacing: 0.02em; text-transform: uppercase; }
+.metric .sub { font-size: 0.85rem; color: var(--muted); margin: 0.25rem 0 0; }
+
+/* Cards */
+.card {
+  background: #ffffff;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 1.25rem;
+  margin: 1rem 0;
+}
+.card h3 { margin-top: 0; }
+.card p { margin: 0.5rem 0 0; }
+
+/* Status badges */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.78rem;
+  font-weight: 600;
+  padding: 0.25rem 0.6rem;
+  border-radius: 999px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.badge-ok { background: var(--success-soft); color: var(--success); }
+.badge-no { background: var(--critical-soft); color: var(--critical); }
+
+/* Code blocks */
+pre.code {
+  background: var(--code-bg);
+  color: var(--code-fg);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 1rem;
+  overflow-x: auto;
+  margin: 1rem 0;
+}
+pre.code code {
+  font-family: "JetBrains Mono", Consolas, Menlo, monospace;
+  font-size: 0.85rem;
+  line-height: 1.5;
+  color: var(--code-fg);
+}
+
+/* Steps */
+.steps { list-style: none; padding: 0; margin: 1rem 0; }
+.steps li {
+  display: flex;
+  gap: 0.75rem;
+  align-items: flex-start;
+  margin: 0 0 0.9rem;
+  padding-left: 1rem;
+  border-left: 2px solid var(--line);
+}
+.steps li:first-child { border-left: none; padding-left: 0; }
+.stepnum {
+  flex: 0 0 auto;
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--accent);
+  min-width: 28px;
+}
+
+/* Talking points */
+.talk { margin: 0.85rem 0; padding: 0.9rem 1.1rem; border-radius: 8px; background: #ffffff; border: 1px solid var(--line); }
+.talk strong { display: block; font-size: 0.9rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); margin-bottom: 0.35rem; }
+
+/* Table */
+table { width: 100%; border-collapse: collapse; margin: 1rem 0; font-size: 0.9rem; }
+th, td { text-align: left; padding: 0.55rem 0.75rem; border-bottom: 1px solid var(--line); }
+th { color: var(--muted); font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.05em; font-weight: 600; }
+tr:nth-child(even) td { background: #f8fafc; }
+
+/* Flow row */
+.flow { display: flex; flex-wrap: wrap; gap: 0.6rem; margin: 1rem 0; align-items: center; }
+.flow .chip {
+  background: var(--accent-soft);
+  color: var(--fg);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 0.55rem 0.85rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.flow .arrow { color: var(--muted); font-size: 0.9rem; }
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+
+/* Phone */
+@media (max-width: 520px) {
+  h2 { font-size: 1.4rem; margin-top: 2rem; }
+  .hero { padding: 1.75rem 1rem; }
+  .hero h1 { font-size: 1.55rem; }
+  .metric { flex: 1 1 100%; }
+}
+</style>
+</head>
+<body>
+
+<section class="hero">
+  <span class="kicker">EDGEGUARD &mdash; CodeRed 2026</span>
+  <h1>Competition Rescue Demo Guide</h1>
+  <p>Software-first robotics manipulation system. This page is your presentation and runbook: the rescue story, the verified results, the exact commands to run the demo, and talking points for presenting it.</p>
+</section>
+
+<div class="section">
+  <h2>1. The story in one slide</h2>
+  <p>EDGEGUARD began with the SO-101 arm. It was determined <strong>NO-GO</strong> for grasp+lift: 0/243 feasible across the full design space &mdash; grasp and lift are mutually exclusive (elbow saturation at full extension, grip/slip at low reach). The Franka Panda (MuJoCo Menagerie, Apache 2.0) was evaluated as an alternative and is <strong>FEASIBLE</strong>: grasp+lift validated at <strong>20/20 seeded trials (100% success rate)</strong>.</p>
+  <div class="flow">
+    <span class="chip">SO-101 arm</span>
+    <span class="arrow">&rarr;</span>
+    <span class="chip badge-no">0 / 243 feasible &mdash; NO-GO</span>
+    <span class="arrow">&rarr;</span>
+    <span class="chip">Franka Panda (MuJoCo)</span>
+    <span class="arrow">&rarr;</span>
+    <span class="chip badge-ok">20 / 20 trials pass &mdash; FEASIBLE</span>
+  </div>
+</div>
+
+<div class="section">
+  <h2>2. Key results (verified)</h2>
+  <div class="metrics">
+    <div class="metric metric-success">
+      <div class="big">20 / 20</div>
+      <div class="label">Seeded grasp+lift trials</div>
+      <div class="sub">100% success rate</div>
+    </div>
+    <div class="metric metric-neutral">
+      <div class="big">234.6 mm</div>
+      <div class="label">Avg lift height</div>
+      <div class="sub">min 155.8 mm &bull; max 313.3 mm</div>
+    </div>
+    <div class="metric metric-neutral">
+      <div class="big">4 / 16</div>
+      <div class="label">Feasible cube positions</div>
+      <div class="sub">x = 0.60 and 0.65 m at z = 0.25 m</div>
+    </div>
+    <div class="metric metric-success">
+      <div class="big">21 / 21</div>
+      <div class="label">Tests passing</div>
+      <div class="sub">Franka integration + manipulation validation</div>
+    </div>
+  </div>
+  <table>
+    <thead><tr><th>Item</th><th>Result</th><th>Evidence</th></tr></thead>
+    <tbody>
+      <tr><td>SO-101 grasp+lift</td><td><span class="badge badge-no">NO-GO</span> &mdash; 0/243 feasible</td><td>grasp and lift mutually exclusive</td></tr>
+      <tr><td>Franka feasibility sweep</td><td><span class="badge badge-ok">FEASIBLE</span> &mdash; 4/16 candidates</td><td>tools/scripts/franka_feasibility_lookup.json</td></tr>
+      <tr><td>Manipulation validation</td><td><span class="badge badge-ok">20/20</span> &mdash; 100%</td><td>evaluation/reports/franka_manipulation_validation.json</td></tr>
+      <tr><td>Test suite</td><td><span class="badge badge-ok">21 passed</span></td><td>tests/m1/test_franka_integration.py + test_manipulation_validation.py</td></tr>
+      <tr><td>Hardware</td><td>RTX 5060 Laptop, 8 GB VRAM</td><td>PyTorch 2.11.0+cu128, CUDA verified</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<div class="section">
+  <h2>3. How to run the demo</h2>
+  <p>From the project root <code>C:\Users\LENOVO\Desktop\Code_red</code>, in PowerShell:</p>
+  <pre class="code"><code>. .\.venv\Scripts\Activate.ps1
+.\run_demo.ps1</code></pre>
+  <p>The demo runs three stages automatically:</p>
+  <ol>
+    <li><strong>Feasibility lookup</strong> &mdash; sweeps cube positions and builds a grasp+lift lookup table (<code>simulation.feasibility_lookup</code>). Output: <code>tools/scripts/franka_feasibility_lookup.json</code>.</li>
+    <li><strong>Manipulation validation</strong> &mdash; runs 20 seeded grasp+lift trials (<code>tools.scripts.franka_manipulation_validation</code>). Output: <code>evaluation/reports/franka_manipulation_validation.json</code>.</li>
+    <li><strong>Test suite</strong> &mdash; runs the Franka integration and manipulation validation tests (<code>pytest</code>).</li>
+  </ol>
+  <div class="card">All three stages must pass for the demo to complete. The script prints <code>DEMO COMPLETE &mdash; All checks passed</code> on success.</div>
+</div>
+
+<div class="section">
+  <h2>4. How to present it (demo flow)</h2>
+  <ol class="steps">
+    <li><span class="stepnum">1</span><div><strong>Open with the problem.</strong> SO-101 was the chosen arm but could not lift: 0/243 feasible, grasp and lift mutually exclusive. Show the m0/m1 reports as honest evidence.</div></li>
+    <li><span class="stepnum">2</span><div><strong>Introduce the alternative.</strong> Franka Panda (MuJoCo Menagerie, Apache 2.0) evaluated in Phase 4. Feasible at x = 0.60 and x = 0.65 m, z = 0.25 m.</div></li>
+    <li><span class="stepnum">3</span><div><strong>Run the demo.</strong> Execute <code>.\run_demo.ps1</code>. It takes roughly a minute and prints live per-trial results.</div></li>
+    <li><span class="stepnum">4</span><div><strong>Show the numbers.</strong> 20/20 trials pass, avg lift 234.6 mm, avg grasp margin 33.6&deg;. Open the JSON reports to show the per-trial records.</div></li>
+    <li><span class="stepnum">5</span><div><strong>Close with the tests.</strong> 21/21 pass. Note the 2 pre-existing SO-101 failures across m0+m1 are intentional &mdash; they document a real physical limit, not a regression.</div></li>
+  </ol>
+  <div class="talk"><strong>One-line pitch</strong>EDGEGUARD rescued the manipulation task by switching from the SO-101 arm (physically unable to grasp and lift the same object) to the Franka Panda, which grasps and lifts the cube 20 out of 20 times.</div>
+  <div class="talk"><strong>If asked about SO-101</strong>It was not a tuning problem &mdash; at full forward extension the elbow joint saturates at its range limit with zero lift headroom, verified even at 50&times; actuator strength. A parallel-jaw variant was prototyped separately (Track B) but the grasp/lift tradeoff held across 21 base placements. The result is honestly reported, not tuned to pass.</div>
+  <div class="talk"><strong>If asked about scope</strong>World model, planner, safety governor, backend orchestration, perception, state estimation, datasets, and Blender scene are planned but not yet built. This demo covers the manipulation validation that unblocked the rescue.</div>
+</div>
+
+<div class="section">
+  <h2>5. Architecture (what exists)</h2>
+  <div class="flow">
+    <span class="chip">robots/franka_panda/</span>
+    <span class="arrow">&rarr;</span>
+    <span class="chip">simulation/ (ik, grasp_planner, mujoco_sim)</span>
+    <span class="arrow">&rarr;</span>
+    <span class="chip">tests/m1/</span>
+  </div>
+  <ul>
+    <li><strong>RobotSpec</strong> &mdash; Franka Panda, 7 arm + 2 finger joints, actuator mapping jointN&rarr;actuatorN, KP/forcerange from panda.xml.</li>
+    <li><strong>IK</strong> &mdash; orientation-constrained damped least-squares (mj_jacBody).</li>
+    <li><strong>GraspPlanner</strong> &mdash; approach IK, gradual finger close, qfrc-only lift, hold under gravity.</li>
+    <li><strong>MuJoCoSim</strong> &mdash; extended for Franka actuator naming, tendon actuator, qfrc control.</li>
+    <li><strong>Feasibility lookup</strong> &mdash; cached table of feasible grasp+lift configurations for the planner and safety governor.</li>
+  </ul>
+</div>
+
+<div class="section">
+  <h2>6. Honest limitations</h2>
+  <ul>
+    <li>No world model, planner, safety governor, backend loop, perception, state estimation, datasets, or Blender scene exists yet (planned, not implemented).</li>
+    <li>Blender MCP integration is deferred to the next phase.</li>
+    <li>CUDA Toolkit / nvcc is not installed; PyTorch bundles its own CUDA runtime (cu128).</li>
+    <li>Actual CPU is AMD Ryzen 7 250, not the expected Intel Core Ultra 7 255H; software is unaffected.</li>
+  </ul>
+</div>
+
+<div class="section">
+  <h2>7. Project facts</h2>
+  <ul>
+    <li><strong>Branch:</strong> <code>competition-rescue</code> (clean working tree)</li>
+    <li><strong>Latest commit:</strong> <code>112fa75</code> &mdash; complete Franka Panda grasp+lift implementation (Phases 5&ndash;6, 14, 17)</li>
+    <li><strong>Demo script:</strong> <code>run_demo.ps1</code></li>
+    <li><strong>Docs:</strong> CLAUDE.md, README.md, ARCHITECTURE.md, IMPLEMENTATION_PLAN.md, TEST_PLAN.md, KNOWN_LIMITATIONS.md, DECISIONS.md, PROGRESS.md</li>
+    <li><strong>Environment:</strong> Windows 11, Python 3.14.7, uv 0.13.7, MuJoCo 4.1.0, PyTorch 2.11.0+cu128, Blender 5.2.2</li>
+  </ul>
+</div>
+
+</body>
+</html>
